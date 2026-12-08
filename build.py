@@ -12,6 +12,7 @@ Kullanım:
 from __future__ import annotations
 
 import argparse
+import json
 import hashlib
 import functools
 import http.server
@@ -226,10 +227,11 @@ LANGS = {
     "tr": {
         "prefix": "", "content": CONTENT, "locale": "tr_TR",
         "about": "hakkimda", "contact": "iletisim", "blog": "blog", "tag": "etiket",
+        "a11y_page": "erisilebilirlik",
         "projects": "projeler",
         "months": TR_MONTHS,
         "t": {
-            "skip": "İçeriğe geç", "menu": "Ana menü",
+            "skip": "İçeriğe geç", "menu": "Ana menü", "a11y_more": "Erişilebilirlik özellikleri",
             "switch_label": "EN", "switch_title": "English",
             "footer_cta": "İş birliği ve başvurular için:",
             "a11y_note": "Bu site erişilebilirlik gözetilerek hazırlandı: okunabilirlik için tasarlanmış yazı tipi, yüksek renk kontrastı ve klavyeyle gezinme.",
@@ -250,11 +252,12 @@ LANGS = {
     "en": {
         "prefix": "en/", "content": CONTENT / "en", "locale": "en_US",
         "about": "about", "contact": "contact", "blog": "blog", "tag": "tag",
+        "a11y_page": "accessibility",
         "projects": "projects",
         "months": ["January", "February", "March", "April", "May", "June", "July",
                    "August", "September", "October", "November", "December"],
         "t": {
-            "skip": "Skip to content", "menu": "Main menu",
+            "skip": "Skip to content", "menu": "Main menu", "a11y_more": "Accessibility features",
             "switch_label": "TR", "switch_title": "Türkçe",
             "footer_cta": "For collaborations and opportunities:",
             "a11y_note": "This site was built with accessibility in mind: a typeface designed for legibility, high colour contrast and keyboard navigation.",
@@ -332,7 +335,7 @@ def build() -> None:
         if other not in loaded:
             return None
         O = LANGS[other]
-        if kind in ("about", "contact"):
+        if kind in ("about", "contact", "a11y_page"):
             return f"{O['prefix']}{O[kind]}/"
         if kind == "blog":
             return f"{O['prefix']}{O['blog']}/"
@@ -366,6 +369,7 @@ def build() -> None:
                 ctx["root"] = f"{base_url}/"
             path = rel.removesuffix("index.html")
             ctx.update(path=path, site=config, tx=t, lang=lang, prefix=prefix,
+                       a11y_url=f"{prefix}{L['a11y_page']}/",
                        locale=L["locale"], blog_dir=f"{prefix}{L['blog']}/",
                        projects_dir=f"{prefix}{L['projects']}/",
                        tag_dir=f"{prefix}{L['tag']}/", alt=alt,
@@ -398,6 +402,12 @@ def build() -> None:
                alt=counterpart(lang, "about"), page=about)
         render("contact.html", f"{prefix}{L['contact']}/index.html",
                alt=counterpart(lang, "contact"), page=contact)
+
+        # Erişilebilirlik beyanı (footer'daki erişilebilirlik notundan bağlanır)
+        a11y_file = content / ("erisilebilirlik.md" if lang == "tr" else "accessibility.md")
+        if a11y_file.exists():
+            render("page.html", f"{prefix}{L['a11y_page']}/index.html",
+                   alt=counterpart(lang, "a11y_page"), page=read_page(a11y_file))
 
         render("list.html", f"{prefix}{L['blog']}/index.html", alt=counterpart(lang, "blog"),
                title=t["posts"], intro=t["blog_intro"],
@@ -433,6 +443,19 @@ def build() -> None:
             write(f"{prefix}feed.xml", rss(config, lang, f"{base_url}/{prefix}", posts))
 
         summary.append(f"{lang}: {len(posts)} yazı")
+
+    # Ana ekrana eklenince görünen ad ve simgeler
+    write("site.webmanifest", json.dumps({
+        "name": raw_config["name"], "short_name": raw_config.get("first_name", raw_config["name"]),
+        "description": raw_config.get("description", ""), "lang": "tr",
+        "start_url": "./", "scope": "./", "display": "standalone",
+        "background_color": "#111a2c", "theme_color": "#111a2c",
+        "icons": [
+            {"src": "static/icon-192.png", "sizes": "192x192", "type": "image/png"},
+            {"src": "static/icon-512.png", "sizes": "512x512", "type": "image/png"},
+            {"src": "static/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+        ],
+    }, ensure_ascii=False, indent=2))
 
     if base_url:
         write("sitemap.xml",

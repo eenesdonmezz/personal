@@ -1,7 +1,7 @@
 ---
 title: "Merhaba, ben Enes"
 date: 2026-11-16
-description: "Yozgat'tan İstanbul'a, sosyal hizmete ve İngiltere'ye uzanan kısa bir tanışma yazısı."
+description: "Kısa bir tanışma yazısı: memleketim Yozgat, İstanbul'da büyümek, sosyal hizmet, İngiltere ve hedeflerim."
 tags: [kişisel]
 ---
 
@@ -22,14 +22,15 @@ bir şeyler yapabilmek benim için çok değerli.
 
 Bir aydan biraz uzun bir süre İngiltere'de dil eğitimi aldım ve bu deneyime
 gönül rahatlığıyla 10 üzerinden 10 veririm. Gittiğim şehir engellilere uygun
-şekilde tasarlanmıştı; her şeyi rahatça
-yapabiliyordum. Bu benim için en akılda kalan kısmı oldu.
+şekilde tasarlanmıştı; her şeyi rahatça yapabiliyordum. Bu deneyimin aklımda
+en çok kalan kısmı buydu.
 
 ## Sosyal medyada
 
-Engellilikle ilgili içerikler paylaştığım bir hesabım da var:
-[@enesdnmz_8](https://www.instagram.com/enesdnmz_8/). Merak edersen oraya
-da beklerim.
+Engellilik ve erişilebilirlikle ilgili içerikler paylaştığım hesaplarım da
+var: Instagram'da [@enesdnmz_8](https://www.instagram.com/enesdnmz_8/),
+TikTok'ta [@enesdnmz8](https://www.tiktok.com/@enesdnmz8). Merak edersen
+oraya da beklerim.
 
 ## Hedefim
 

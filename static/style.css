@@ -623,3 +623,24 @@ html.a11y-focus :focus-visible, html.a11y-focus :focus {
   outline: 4px solid var(--yellow) !important; outline-offset: 4px !important;
   box-shadow: 0 0 0 9px #000, 0 0 0 12px var(--yellow) !important; border-radius: 4px;
 }
+.a11y-foot { flex-wrap: wrap; }
+.a11y-more { font-size: .9rem; font-weight: 700; }
+.a11y-status:empty { display: none; }
+.a11y-status { flex-basis: 100%; }
+.page-body h2 { margin-top: 2rem; }
+
+/* ---------- Yazdırma: hocana ya da işverene çıktı verirken ---------- */
+@media print {
+  :root { --bg: #fff; --surface: #fff; --ink: #000; --muted: #333; --line: #999; --blue: #1a2f9e; --yellow: #000; --link: #1a2f9e; }
+  html, body { background: #fff !important; color: #000 !important; font-size: 11pt; }
+  .bg-field, .skip, .nav-right, .a11y, .a11y-guideline, .a11y-masklayer, .hero::before, .footer-a11y { display: none !important; }
+  .nav { padding: 0 0 1rem; }
+  main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .85em; color: #333; word-break: break-all; }
+  .tl-details > summary .tl-toggle { display: none; }
+  .tl-more { background: none !important; }
+  .card, .contact-card, .video { break-inside: avoid; border-color: #999 !important; }
+  .footer { background: #fff !important; color: #000 !important; }
+  .footer-cta a { color: #000 !important; }
+  h1, h2, h3 { break-after: avoid; }
+}
+.footer-a11y a { color: inherit; font-weight: 700; white-space: nowrap; }
