@@ -1,12 +1,25 @@
 <ol class="timeline">
   {% for e in items %}
   <li class="tl-item{% if e.current %} is-current{% endif %}">
-    <div class="tl-head">
-      <h3 class="tl-title">{{ e.title }}</h3>
+    {%- set head %}
+    <span class="tl-head">
+      <span class="tl-title" role="heading" aria-level="3">{{ e.title }}</span>
       {% if e.years %}<span class="tl-years">{{ e.years }}</span>{% elif e.current %}<span class="tl-years">{{ tx.now }}</span>{% endif %}
-    </div>
-    <p class="tl-place">{{ e.place }}</p>
-    {% if e.detail %}<p class="tl-detail">{{ e.detail }}</p>{% endif %}
+    </span>
+    <span class="tl-place">{{ e.place }}</span>
+    {% if e.detail %}<span class="tl-detail">{{ e.detail }}</span>{% endif %}
+    {%- endset %}
+    {% if e.more %}
+    <details class="tl-details">
+      <summary>{{ head }}<span class="tl-toggle" aria-hidden="true"></span></summary>
+      <div class="tl-more">
+        {% for para in e.more.strip().split("\n\n") %}<p>{{ para }}</p>{% endfor %}
+        {% if e.link %}<p><a href="{{ root }}{{ e.link.href }}">{{ e.link.text }}</a></p>{% endif %}
+      </div>
+    </details>
+    {% else %}
+    <div class="tl-static">{{ head }}</div>
+    {% endif %}
   </li>
   {% endfor %}
 </ol>

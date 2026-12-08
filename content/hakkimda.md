@@ -23,13 +23,7 @@ biri oldu.
 
 ## Deneyim
 
-**Kurucu, En2Studios.** Arkadaşlarımla kurduğum stüdyoda oyunlar,
-işletmeler için dijital ürünler ve web siteleri geliştiriyoruz. İlk
-oyunumuz geliştirme aşamasında. [Proje sayfası](../projeler/en2studios/)
-
-**İçerik üreticisi, Tekerlekli Sandalye Vlog.** Instagram ve TikTok'ta
-tekerlekli sandalye kullanıcısı olarak günlük hayatı, seyahati ve
-erişilebilirliği anlatan videolar üretiyorum. [Proje sayfası](../projeler/tekerlekli-sandalye-vlog/)
+[[deneyim]]
 
 ## Beceriler
 

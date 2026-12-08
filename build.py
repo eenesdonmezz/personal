@@ -327,8 +327,12 @@ def build() -> None:
         # Hakkımda'daki [[egitim]] satırı, site.yml'deki eğitim listesinden
         # çizilen zaman çizelgesiyle değişir
         timeline = env.get_template("_timeline.html").render(
-            items=config.get("education", []), tx=t)
+            items=config.get("education", []), tx=t, root="../" * 2 if lang == "en" else "../")
         about.html = about.html.replace("<p>[[egitim]]</p>", timeline)
+        # [[deneyim]] satırı da aynı şekilde site.yml'deki deneyim listesinden çizilir
+        experience = env.get_template("_timeline.html").render(
+            items=config.get("experience", []), tx=t, root="../" * 2 if lang == "en" else "../")
+        about.html = about.html.replace("<p>[[deneyim]]</p>", experience)
         render("about.html", f"{prefix}{L['about']}/index.html",
                alt=counterpart(lang, "about"), page=about)
         render("contact.html", f"{prefix}{L['contact']}/index.html",
