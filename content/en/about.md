@@ -1,21 +1,21 @@
 ---
 title: "About"
-description: "Enes Dönmez: Social Work student at İZÜ and founder of En2Studios. Education, experience and CV."
+description: "Enes Dönmez: Social Work student at İZÜ and founder of EN2Studios. Education, experience and CV."
 ---
 
-I'm Enes Dönmez, born on 28 September 2007 in Gaziosmanpaşa, Istanbul. I'm a second-year Social Work
-student at Istanbul Sabahattin Zaim University and the founder of
-En2Studios, a game and digital product studio.
+I'm Enes Dönmez. I was born on 28 September 2007 in Gaziosmanpaşa,
+Istanbul, and my family is from Yozgat. I'm a second-year Social Work
+student at Istanbul Sabahattin Zaim University.
 
 I live with Ulrich Congenital Muscular Dystrophy (Collagen VI-related) and
 use a powered wheelchair. This has taught me that accessibility is not a
-privilege but everyone's right.
+privilege but everyone's right. It is also the biggest reason I chose
+social work: as a disabled person, being able to reach people and do
+something for them means a lot to me.
 
-Alongside my social work studies, I'm interested in technology and
-software. At En2Studios we work on games, digital products for businesses
-and websites. I'm always open to learning new things and gaining new
-experiences; the language course I took in England is one of the most
-valuable of them.
+My interest in technology and games led me to found EN2Studios with
+friends. In my free time I read, travel and make videos about the
+accessibility of the places I visit.
 
 ## Education
 
@@ -27,7 +27,8 @@ valuable of them.
 
 ## Skills
 
-- **English:** B1 level (EC English A2 certificate)
+- **English:** Currently at B1 level
+- **Certificates:** English A1 (Istanbul Sabahattin Zaim University), English A2 (EC English, England)
 - **Tools:** Microsoft Office, Canva, Unity, Roblox Studio
 
 ## Interests

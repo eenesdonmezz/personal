@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   
-  <script>try{var a=JSON.parse(localStorage.getItem("erisim")||"{}"),c=document.documentElement.classList;for(var k in a){if(a[k]===true)c.add("a11y-"+k);else if(a[k])c.add("a11y-"+k+"-"+a[k])}}catch(e){}</script>
+  <script>document.documentElement.classList.add("js");try{var a=JSON.parse(localStorage.getItem("erisim")||"{}"),c=document.documentElement.classList;for(var k in a){if(a[k]===true)c.add("a11y-"+k);else if(a[k])c.add("a11y-"+k+"-"+a[k])}}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About | Enes Dönmez</title>
-  <meta name="description" content="Enes Dönmez: Social Work student at İZÜ and founder of En2Studios. Education, experience and CV.">
+  <meta name="description" content="Enes Dönmez: Social Work student at İZÜ and founder of EN2Studios. Education, experience and CV.">
   <meta name="author" content="Enes Dönmez">
   
   <meta name="color-scheme" content="dark">
@@ -21,7 +21,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
   <meta property="og:title" content="About | Enes Dönmez">
-  <meta property="og:description" content="Enes Dönmez: Social Work student at İZÜ and founder of En2Studios. Education, experience and CV.">
+  <meta property="og:description" content="Enes Dönmez: Social Work student at İZÜ and founder of EN2Studios. Education, experience and CV.">
   <meta property="og:url" content="https://eenesdonmezz.github.io/personal/en/about/">
   <meta property="og:image" content="https://eenesdonmezz.github.io/personal/static/img/paylasim.jpg">
   <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
   
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="About | Enes Dönmez">
-  <meta name="twitter:description" content="Enes Dönmez: Social Work student at İZÜ and founder of En2Studios. Education, experience and CV.">
+  <meta name="twitter:description" content="Enes Dönmez: Social Work student at İZÜ and founder of EN2Studios. Education, experience and CV.">
   
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "image": "https://eenesdonmezz.github.io/personal/static/img/profil.jpg", "name": "Enes D\u00f6nmez", "sameAs": ["https://github.com/eenesdonmezz", "https://www.en2studios.com", "https://www.linkedin.com/in/enes-d%C3%B6nmez-78242a3a4/", "https://www.instagram.com/enesdnmz7/"], "url": "https://eenesdonmezz.github.io/personal/"}</script>
 
@@ -46,9 +46,9 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" as="style">
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="../../static/style.css?v=d1f98a25">
-  <script src="../../static/bg.js?v=d1f98a25" defer></script>
-  <script src="../../static/erisim.js?v=d1f98a25" defer></script>
+  <link rel="stylesheet" href="../../static/style.css?v=7f6e6161">
+  <script src="../../static/bg.js?v=7f6e6161" defer></script>
+  <script src="../../static/erisim.js?v=7f6e6161" defer></script>
 </head>
 <body class="">
   <canvas class="bg-field" aria-hidden="true"></canvas>
@@ -56,7 +56,11 @@
   <header class="nav">
     <a class="brand" href="../../en/">Enes<span class="brand-dots" aria-hidden="true"><i class="b"></i><i class="y"></i></span></a>
     <div class="nav-right">
-      <nav aria-label="Main menu">
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="ana-menu">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span>Menu</span>
+      </button>
+      <nav id="ana-menu" aria-label="Main menu">
         <a href="../../en/about/" aria-current="page">About</a><a href="../../en/projects/">Projects</a><a href="../../en/blog/">Posts</a><a href="../../en/contact/">Contact</a>
       </nav>
       <div class="a11y">
@@ -186,23 +190,23 @@
   <div class="cv-box">
     <div>
       <p class="cv-title">Résumé (CV)</p>
-      <p class="muted">Download as PDF, last updated Kasım 2026.</p>
+      <p class="muted">Download as PDF, last updated Aralık 2026.</p>
     </div>
     <a class="button" href="../../static/cv/enes-donmez-cv.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
   </div>
   
 
-  <div class="prose"><p>I&rsquo;m Enes Dönmez, born on 28 September 2007 in Gaziosmanpaşa, Istanbul. I&rsquo;m a second-year Social Work
-student at Istanbul Sabahattin Zaim University and the founder of
-En2Studios, a game and digital product studio.</p>
+  <div class="prose"><p>I&rsquo;m Enes Dönmez. I was born on 28 September 2007 in Gaziosmanpaşa,
+Istanbul, and my family is from Yozgat. I&rsquo;m a second-year Social Work
+student at Istanbul Sabahattin Zaim University.</p>
 <p>I live with Ulrich Congenital Muscular Dystrophy (Collagen VI-related) and
 use a powered wheelchair. This has taught me that accessibility is not a
-privilege but everyone&rsquo;s right.</p>
-<p>Alongside my social work studies, I&rsquo;m interested in technology and
-software. At En2Studios we work on games, digital products for businesses
-and websites. I&rsquo;m always open to learning new things and gaining new
-experiences; the language course I took in England is one of the most
-valuable of them.</p>
+privilege but everyone&rsquo;s right. It is also the biggest reason I chose
+social work: as a disabled person, being able to reach people and do
+something for them means a lot to me.</p>
+<p>My interest in technology and games led me to found EN2Studios with
+friends. In my free time I read, travel and make videos about the
+accessibility of the places I visit.</p>
 <h2 id="education">Education</h2>
 <ol class="timeline">
   
@@ -217,25 +221,7 @@ valuable of them.</p>
     <span class="tl-place">Istanbul Sabahattin Zaim University</span>
     <span class="tl-detail">2nd year</span><span class="tl-toggle" aria-hidden="true"></span></summary>
       <div class="tl-more">
-        <p>The biggest reason I chose this field is that I am disabled myself. After graduating I want to become a social worker who helps disabled people live independently.</p>
-        
-      </div>
-    </details>
-    
-  </li>
-  
-  <li class="tl-item">
-    
-    <details class="tl-details">
-      <summary>
-    <span class="tl-head">
-      <span class="tl-title" role="heading" aria-level="3">Elective English Course</span>
-      
-    </span>
-    <span class="tl-place">Istanbul Sabahattin Zaim University</span>
-    <span class="tl-detail">A1 level, successfully completed</span><span class="tl-toggle" aria-hidden="true"></span></summary>
-      <div class="tl-more">
-        <p>I successfully completed the elective English course at university at A1 level. It was my first step towards continuing to learn the language.</p>
+        <p>After graduating I want to become a social worker who helps disabled people live independently.</p>
         
       </div>
     </details>
@@ -305,7 +291,7 @@ valuable of them.</p>
     <details class="tl-details">
       <summary>
     <span class="tl-head">
-      <span class="tl-title" role="heading" aria-level="3">En2Studios</span>
+      <span class="tl-title" role="heading" aria-level="3">EN2Studios</span>
       <span class="tl-years">Ongoing</span>
     </span>
     <span class="tl-place">Founder</span>
@@ -327,7 +313,7 @@ valuable of them.</p>
       <span class="tl-years">Ongoing</span>
     </span>
     <span class="tl-place">Content creator · TikTok and Instagram</span>
-    <span class="tl-detail">More than 1.2 million views in total</span><span class="tl-toggle" aria-hidden="true"></span></summary>
+    <span class="tl-detail">More than 4.5 million views in total</span><span class="tl-toggle" aria-hidden="true"></span></summary>
       <div class="tl-more">
         <p>On TikTok and Instagram I share daily life, travel and accessibility as a wheelchair user. My most watched video is my first train journey in England (633K views). I also make videos about accessibility and awareness in Istanbul.</p>
         <p><a href="../../en/projects/tekerlekli-sandalye-vlog/">Project page</a></p>
@@ -339,7 +325,8 @@ valuable of them.</p>
 </ol>
 <h2 id="skills">Skills</h2>
 <ul>
-<li><strong>English:</strong> B1 level (EC English A2 certificate)</li>
+<li><strong>English:</strong> Currently at B1 level</li>
+<li><strong>Certificates:</strong> English A1 (Istanbul Sabahattin Zaim University), English A2 (EC English, England)</li>
 <li><strong>Tools:</strong> Microsoft Office, Canva, Unity, Roblox Studio</li>
 </ul>
 <h2 id="interests">Interests</h2>

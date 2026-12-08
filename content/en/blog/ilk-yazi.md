@@ -2,7 +2,7 @@
 title: "Hi, I'm Enes"
 date: 2026-11-16
 description: "A short introduction: my hometown Yozgat, growing up in Istanbul, social work, England and my goals."
-tags: [personal]
+tags: [social work]
 ---
 
 For a long time I wanted a single place to talk about myself and what I do.

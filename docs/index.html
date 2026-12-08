@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   
-  <script>try{var a=JSON.parse(localStorage.getItem("erisim")||"{}"),c=document.documentElement.classList;for(var k in a){if(a[k]===true)c.add("a11y-"+k);else if(a[k])c.add("a11y-"+k+"-"+a[k])}}catch(e){}</script>
+  <script>document.documentElement.classList.add("js");try{var a=JSON.parse(localStorage.getItem("erisim")||"{}"),c=document.documentElement.classList;for(var k in a){if(a[k]===true)c.add("a11y-"+k);else if(a[k])c.add("a11y-"+k+"-"+a[k])}}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Enes Dönmez</title>
-  <meta name="description" content="Enes Dönmez: İZÜ Sosyal Hizmet öğrencisi ve En2Studios kurucusu.">
+  <meta name="description" content="Enes Dönmez: İZÜ Sosyal Hizmet öğrencisi ve EN2Studios kurucusu.">
   <meta name="author" content="Enes Dönmez">
   
   <meta name="color-scheme" content="dark">
@@ -21,7 +21,7 @@
   <meta property="og:locale" content="tr_TR">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Enes Dönmez">
-  <meta property="og:description" content="Enes Dönmez: İZÜ Sosyal Hizmet öğrencisi ve En2Studios kurucusu.">
+  <meta property="og:description" content="Enes Dönmez: İZÜ Sosyal Hizmet öğrencisi ve EN2Studios kurucusu.">
   <meta property="og:url" content="https://eenesdonmezz.github.io/personal/">
   <meta property="og:image" content="https://eenesdonmezz.github.io/personal/static/img/paylasim.jpg">
   <meta property="og:image:width" content="1200">
@@ -30,10 +30,10 @@
   
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Enes Dönmez">
-  <meta name="twitter:description" content="Enes Dönmez: İZÜ Sosyal Hizmet öğrencisi ve En2Studios kurucusu.">
+  <meta name="twitter:description" content="Enes Dönmez: İZÜ Sosyal Hizmet öğrencisi ve EN2Studios kurucusu.">
   
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "inLanguage": "tr", "name": "Enes D\u00f6nmez", "url": "https://eenesdonmezz.github.io/personal/"}</script>
-  <script src="static/sayac.js?v=d1f98a25" defer></script>
+  <script src="static/sayac.js?v=7f6e6161" defer></script>
 
 
   <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
@@ -47,9 +47,9 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" as="style">
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="static/style.css?v=d1f98a25">
-  <script src="static/bg.js?v=d1f98a25" defer></script>
-  <script src="static/erisim.js?v=d1f98a25" defer></script>
+  <link rel="stylesheet" href="static/style.css?v=7f6e6161">
+  <script src="static/bg.js?v=7f6e6161" defer></script>
+  <script src="static/erisim.js?v=7f6e6161" defer></script>
 </head>
 <body class="home">
   <canvas class="bg-field" aria-hidden="true"></canvas>
@@ -57,7 +57,11 @@
   <header class="nav">
     <a class="brand" href="">Enes<span class="brand-dots" aria-hidden="true"><i class="b"></i><i class="y"></i></span></a>
     <div class="nav-right">
-      <nav aria-label="Ana menü">
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="ana-menu">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span>Menü</span>
+      </button>
+      <nav id="ana-menu" aria-label="Ana menü">
         <a href="hakkimda/">Hakkımda</a><a href="projeler/">Projeler</a><a href="blog/">Yazılar</a><a href="iletisim/">İletişim</a>
       </nav>
       <div class="a11y">
@@ -188,8 +192,7 @@
 
   <div class="hero-body">
     <div class="intro"><p>Engelli bir sosyal hizmet öğrencisiyim. Erişilebilirlik ve kapsayıcılık
-için içerik üretiyor, dijital ürünler geliştiriyorum. İstanbul Sabahattin
-Zaim Üniversitesi&rsquo;nde Sosyal Hizmet okuyorum ve En2Studios&rsquo;un kurucusuyum.</p></div>
+için içerik üretiyor, dijital ürünler geliştiriyorum.</p></div>
 
     <dl class="lanes">
       
@@ -204,7 +207,7 @@ Zaim Üniversitesi&rsquo;nde Sosyal Hizmet okuyorum ve En2Studios&rsquo;un kuruc
       <div class="lane lane-yellow">
         <dt>Stüdyo</dt>
         <dd>
-          <a class="lane-title" href="https://www.en2studios.com">En2Studios</a>
+          <a class="lane-title" href="https://www.en2studios.com">EN2Studios</a>
           
           <span class="lane-detail">Kurucu. Oyunlar ve dijital ürünler</span>
         </dd>
@@ -213,18 +216,18 @@ Zaim Üniversitesi&rsquo;nde Sosyal Hizmet okuyorum ve En2Studios&rsquo;un kuruc
     </dl>
 
     <ul class="textlinks">
-      <li><a href="https://github.com/eenesdonmezz">GitHub</a></li><li><a href="https://www.linkedin.com/in/enes-d%C3%B6nmez-78242a3a4/">LinkedIn</a></li><li><a href="https://www.instagram.com/enesdnmz7/">Instagram</a></li><li><a href="https://www.en2studios.com">En2Studios</a></li><li><a href="mailto:ed.donmez3466@gmail.com">E-posta</a></li>
+      <li><a href="https://github.com/eenesdonmezz">GitHub</a></li><li><a href="https://www.linkedin.com/in/enes-d%C3%B6nmez-78242a3a4/">LinkedIn</a></li><li><a href="https://www.instagram.com/enesdnmz7/">Instagram</a></li><li><a href="https://www.en2studios.com">EN2Studios</a></li><li><a href="mailto:ed.donmez3466@gmail.com">E-posta</a></li>
     </ul>
   </div>
 </section>
 
 
-<section class="block">
+<section class="block" id="videolar">
   <header class="block-head">
     <h2>Öne çıkan videolar</h2>
     <a href="projeler/tekerlekli-sandalye-vlog/">Projeyi incele</a>
   </header>
-  <p class="block-intro">Tekerlekli sandalye kullanıcısı olarak erişilebilirlik üzerine ürettiğim içerikler. TikTok ve Instagram&#39;da toplam 1,2 milyondan fazla izlenme.</p>
+  <p class="block-intro">Tekerlekli sandalye kullanıcısı olarak erişilebilirlik üzerine ürettiğim içerikler. TikTok ve Instagram&#39;da toplam 4,5 milyondan fazla izlenme.</p>
   <ul class="videos">
     
     <li class="video">
@@ -265,7 +268,7 @@ Zaim Üniversitesi&rsquo;nde Sosyal Hizmet okuyorum ve En2Studios&rsquo;un kuruc
       </span>
       <span class="card-body">
         <span class="project-kind">Kurucu · Oyun ve dijital ürün stüdyosu</span>
-        <span class="project-title">En2Studios</span>
+        <span class="project-title">EN2Studios</span>
         <span class="project-desc">Oyunlar, işletmeler için dijital ürünler ve web siteleri geliştiren stüdyo. İlk oyun geliştirme aşamasında.</span>
       </span>
     </a>
@@ -302,7 +305,7 @@ Zaim Üniversitesi&rsquo;nde Sosyal Hizmet okuyorum ve En2Studios&rsquo;un kuruc
       <time datetime="2026-12-08">8 Aralık 2026</time>
       <span class="post-title">Sosyal hizmet ve teknoloji neden birlikte düşünülmeli?</span>
       <span class="post-desc">Bir sosyal hizmet öğrencisi ve stüdyo kurucusu olarak iki alanın nerede buluştuğuna dair düşüncelerim.</span>
-      <span class="post-info">1 dk okuma · sosyal hizmet · teknoloji · erişilebilirlik</span>
+      <span class="post-info">1 dk okuma · sosyal hizmet · erişilebilirlik</span>
     </a>
   </li>
   
@@ -311,7 +314,7 @@ Zaim Üniversitesi&rsquo;nde Sosyal Hizmet okuyorum ve En2Studios&rsquo;un kuruc
       <time datetime="2026-11-23">23 Kasım 2026</time>
       <span class="post-title">Tekerlekli sandalyeyle İngiltere: Erişilebilirlik üzerine notlar</span>
       <span class="post-desc">Engelli bir sosyal hizmet öğrencisi olarak İngiltere&#39;de trende, otobüste ve sokakta gördüğüm erişilebilirlik ve Türkiye için çıkardığım dersler.</span>
-      <span class="post-info">1 dk okuma · sosyal hizmet · erişilebilirlik · seyahat</span>
+      <span class="post-info">1 dk okuma · erişilebilirlik · sosyal hizmet</span>
     </a>
   </li>
   
@@ -320,7 +323,7 @@ Zaim Üniversitesi&rsquo;nde Sosyal Hizmet okuyorum ve En2Studios&rsquo;un kuruc
       <time datetime="2026-11-16">16 Kasım 2026</time>
       <span class="post-title">Merhaba, ben Enes</span>
       <span class="post-desc">Kısa bir tanışma yazısı: memleketim Yozgat, İstanbul&#39;da büyümek, sosyal hizmet, İngiltere ve hedeflerim.</span>
-      <span class="post-info">1 dk okuma · kişisel</span>
+      <span class="post-info">1 dk okuma · sosyal hizmet</span>
     </a>
   </li>
   

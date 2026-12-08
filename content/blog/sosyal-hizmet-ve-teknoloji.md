@@ -2,11 +2,11 @@
 title: "Sosyal hizmet ve teknoloji neden birlikte düşünülmeli?"
 date: 2026-12-08
 description: "Bir sosyal hizmet öğrencisi ve stüdyo kurucusu olarak iki alanın nerede buluştuğuna dair düşüncelerim."
-tags: [sosyal hizmet, teknoloji, erişilebilirlik]
+tags: [sosyal hizmet, erişilebilirlik]
 ---
 
 Bir yanda İstanbul Sabahattin Zaim Üniversitesi'nde sosyal hizmet
-okuyorum, diğer yanda arkadaşlarımla kurduğum En2Studios'ta oyunlar ve
+okuyorum, diğer yanda arkadaşlarımla kurduğum EN2Studios'ta oyunlar ve
 dijital ürünler üzerinde çalışıyorum. İlk bakışta birbirinden uzak görünen
 bu iki alan, bence birçok noktada buluşuyor.
 
@@ -25,7 +25,7 @@ olarak bir yere gidemeyen biri, bir oyunda arkadaşlarıyla buluşabiliyor,
 bir takımın parçası olabiliyor.
 
 Bunun için oyunun da erişilebilir olması gerekiyor: ayarlanabilen
-kontroller, altyazılar, zorluk seçenekleri gibi. En2Studios'ta oyun
+kontroller, altyazılar, zorluk seçenekleri gibi. EN2Studios'ta oyun
 geliştirirken bu soruları en baştan sormak istiyorum, çünkü sonradan
 eklenen erişilebilirlik çoğu zaman yarım kalıyor. Oyunlar doğru
 tasarlandığında öğrenmeye, sosyalleşmeye ve kendini ifade etmeye de
@@ -40,7 +40,7 @@ kolaylaştırabilir: anlaşılır bilgilendirme sayfaları, çevrim içi başvur
 ve görüşme imkânları bunlardan bazıları.
 
 Sosyal medyanın gücünü kendi deneyimimden biliyorum. Erişilebilirlik
-üzerine çektiğim videolar 1,2 milyondan fazla izlendi. Bu, doğru
+üzerine çektiğim videolar 4,5 milyondan fazla izlendi. Bu, doğru
 anlatıldığında farkındalığın ne kadar hızlı yayılabildiğini gösteriyor.
 Yine de teknoloji yüz yüze ilişkinin yerini tutmaz. Kişisel bilgilerin
 korunması ve teknolojiye erişimi olmayanların geride kalmaması da en az

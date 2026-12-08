@@ -1,5 +1,5 @@
 ---
-title: "En2Studios"
+title: "EN2Studios"
 kind: "Founder · Game and digital product studio"
 description: "A studio building games, digital products for businesses and websites. Its first game is in development."
 side: yellow
@@ -9,7 +9,7 @@ link: "https://www.en2studios.com"
 link_text: "en2studios.com"
 ---
 
-En2Studios is a game and digital product studio that I founded together
+EN2Studios is a game and digital product studio that I founded together
 with friends. As its founder, I take part in planning and running the
 studio's work.
 

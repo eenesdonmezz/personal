@@ -16,23 +16,21 @@ zorlaştıran şeyleri görünür kılmak ve farkındalık oluşturmak.
 
 ## Rakamlar
 
-- TikTok ve Instagram'da toplam **1,2 milyondan fazla izlenme**
-- En çok izlenen video: **633 bin** izlenme (TikTok ve Instagram)
-- Instagram'da 600'ü aşkın takipçi
+- Toplam **4,5 milyondan fazla izlenme**: Instagram'da yaklaşık 3 milyon,
+  TikTok'ta yaklaşık 1,5 milyon
+- En çok izlenen video: **633 bin** izlenme
+- Instagram'da **650** takipçi
 
-## Öne çıkan videolar
+En çok izlenen videolarım [ana sayfada](../../#videolar) duruyor.
 
-- **İngiltere'de tekerlekli sandalyeyle ilk tren deneyimi:** Toplu
-  taşımanın ne kadar erişilebilir olduğunu görmek için trene bindim.
-  633 bin izlenme.
-  [TikTok](https://www.tiktok.com/@enesdnmz8/video/7678642932815383816) ·
-  [Instagram](https://www.instagram.com/enesdnmz_8/reel/Dcifc2HtDmQ/)
-- **İngiltere'de otobüse binmek:** "Benim için sadece ulaşım değil,
-  özgürlüğe giden bir yol." 179 bin izlenme.
-  [TikTok](https://www.tiktok.com/@enesdnmz8/video/7679750716730215688) ·
-  [Instagram](https://www.instagram.com/enesdnmz_8/reel/DcqLEQ3tqUG/)
-- **Sona dikkat:** Engelsiz bir İstanbul için farkındalık. 173 bin izlenme.
-  [TikTok](https://www.tiktok.com/@enesdnmz8/video/7645294520191503634)
+## Neden başladım?
+
+Tekerlekli sandalye kullanıyorum ve bir şehrin ne kadar erişilebilir
+olduğunu her gün doğrudan yaşıyorum. İngiltere'de trene ve otobüse
+kimseye ihtiyaç duymadan binebildiğimde, bunun ne kadar önemli olduğunu bir
+kez daha gördüm ve paylaşmak istedim. Videoların bu kadar ilgi görmesi,
+insanların erişilebilirliği merak ettiğini ve konuşmak istediğini
+gösteriyor.
 
 ## Konular
 
@@ -40,6 +38,10 @@ zorlaştıran şeyleri görünür kılmak ve farkındalık oluşturmak.
 - Engelli bir birey olarak seyahat ve yurt dışında eğitim
 - Günlük hayat ve fizik tedavi
 - Farkındalık: tekerlekli sandalye kullanıcılarına sorulmaması gereken sorular
+
+## İlgili yazı
+
+[Tekerlekli sandalyeyle İngiltere: Erişilebilirlik üzerine notlar](../../blog/erisilebilir-sehir/)
 
 ## Hesaplar
 

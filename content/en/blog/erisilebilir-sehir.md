@@ -2,7 +2,7 @@
 title: "England by wheelchair: Notes on accessibility"
 date: 2026-11-23
 description: "What I saw on trains, buses and streets in England as a disabled social work student, and the lessons I draw for Turkey."
-tags: [social work, accessibility, travel]
+tags: [accessibility, social work]
 ---
 
 I spent a little over a month in England on a language course at EC

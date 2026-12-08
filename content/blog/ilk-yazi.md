@@ -2,7 +2,7 @@
 title: "Merhaba, ben Enes"
 date: 2026-11-16
 description: "Kısa bir tanışma yazısı: memleketim Yozgat, İstanbul'da büyümek, sosyal hizmet, İngiltere ve hedeflerim."
-tags: [kişisel]
+tags: [sosyal hizmet]
 ---
 
 Uzun zamandır kendimi ve yaptıklarımı tek bir yerde anlatmak istiyordum. Bu

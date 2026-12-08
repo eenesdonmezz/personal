@@ -644,3 +644,26 @@ html.a11y-focus :focus-visible, html.a11y-focus :focus {
   h1, h2, h3 { break-after: avoid; }
 }
 .footer-a11y a { color: inherit; font-weight: 700; white-space: nowrap; }
+
+/* ---------- Telefonda tek satırlık menü ---------- */
+.menu-btn { display: none; }
+@media (max-width: 760px) {
+  html.js .nav { flex-wrap: wrap; position: relative; }
+  html.js .nav-right { position: static; width: auto; margin-left: auto; justify-content: flex-end; gap: .5rem; flex-wrap: nowrap; }
+  html.js .menu-btn { -webkit-tap-highlight-color: transparent;
+    display: inline-flex; align-items: center; gap: .4rem; height: 2.75rem; padding: 0 .9rem; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink);
+    font: inherit; font-weight: 700; font-size: 1rem;
+  }
+  html.js .menu-btn[aria-expanded="true"] { border-color: var(--blue); color: var(--blue); }
+  html.js .nav-right nav {
+    display: none; position: absolute; z-index: 41; left: var(--gutter); right: var(--gutter); top: calc(100% - .25rem);
+    flex-direction: column; gap: 0; padding: .4rem;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,.5);
+  }
+  html.js .nav-right nav.open { display: flex; }
+  html.js .nav-right nav a { padding: .85rem 1rem; font-size: 1.15rem; border-radius: 8px; }
+  html.js .nav-right nav a:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+  html.js .a11y-panel { left: var(--gutter); right: var(--gutter); width: auto; top: calc(100% - .25rem); }
+}
+@media (max-width: 380px) { html.js .menu-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } html.js .menu-btn { padding: 0; width: 2.75rem; justify-content: center; } }
