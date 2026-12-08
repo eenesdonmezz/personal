@@ -43,9 +43,9 @@
   <link rel="alternate" type="application/rss+xml" title="Enes Dönmez · Posts" href="../../en/feed.xml">
   <link rel="preload" href="../../static/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../static/fonts/bricolage-grotesque-latin-500-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../static/style.css?v=3f66138d">
-  <script src="../../static/bg.js?v=3f66138d" defer></script>
-  <script src="../../static/erisim.js?v=3f66138d" defer></script>
+  <link rel="stylesheet" href="../../static/style.css?v=9095d50b">
+  <script src="../../static/bg.js?v=9095d50b" defer></script>
+  <script src="../../static/erisim.js?v=9095d50b" defer></script>
 </head>
 <body class="">
   <canvas class="bg-field" aria-hidden="true"></canvas>
@@ -218,14 +218,60 @@
 
   
   <div class="cv-box">
-    <div>
-      <p class="cv-title">Résumé (CV)</p>
-      <p class="muted">Download as a PDF in English or Turkish, last updated December 2026.</p>
-    </div>
-    <div class="cv-buttons">
-      <a class="button" href="../../static/cv/enes-donmez-cv-en.pdf" hreflang="en" download>English CV <span aria-hidden="true">↓</span></a><a class="button button-ghost" href="../../static/cv/enes-donmez-cv.pdf" hreflang="tr" download>Turkish CV <span aria-hidden="true">↓</span></a>
+    <a class="cv-preview" href="../../static/cv/enes-donmez-cv-en.pdf" target="_blank" rel="noopener" hreflang="en" data-cv-open aria-label="Preview: English CV">
+      <img src="../../static/cv/enes-donmez-cv-en.webp" alt="" width="480" height="679" loading="lazy">
+      <span class="cv-preview-label" aria-hidden="true">Preview</span>
+    </a>
+    <div class="cv-body">
+      <div>
+        <p class="cv-title">Résumé (CV)</p>
+        <p class="muted">Download as a PDF in English or Turkish, last updated December 2026.</p>
+      </div>
+      <div class="cv-buttons">
+        <a class="button" href="../../static/cv/enes-donmez-cv-en.pdf" hreflang="en" download>English CV <span aria-hidden="true">↓</span></a><a class="button button-ghost" href="../../static/cv/enes-donmez-cv.pdf" hreflang="tr" download>Turkish CV <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
   </div>
+
+  <dialog class="cv-dialog" aria-labelledby="cv-dialog-title">
+    <div class="cv-dialog-head">
+      <h2 id="cv-dialog-title">Résumé (CV)</h2>
+      
+      <div class="cv-dialog-langs" role="group" aria-label="CV language">
+        <button type="button" data-cv-lang="0" aria-pressed="true" lang="en">English</button><button type="button" data-cv-lang="1" aria-pressed="false" lang="tr">Türkçe</button>
+      </div>
+      
+      <button type="button" class="cv-dialog-close" data-cv-close aria-label="Close preview"><svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="cv-dialog-page">
+      <img src="" alt="" width="1191" height="1685">
+    </div>
+    <div class="cv-dialog-foot">
+      <a class="button" href="../../static/cv/enes-donmez-cv-en.pdf" hreflang="en" download data-cv-dl>English CV <span aria-hidden="true">↓</span></a>
+    </div>
+  </dialog>
+  <script>
+  (function () {
+    var cvs = [{"pdf": "../../static/cv/enes-donmez-cv-en.pdf", "img": "../../static/cv/enes-donmez-cv-en-buyuk.webp", "text": "English CV", "lang": "en"},{"pdf": "../../static/cv/enes-donmez-cv.pdf", "img": "../../static/cv/enes-donmez-cv-buyuk.webp", "text": "Turkish CV", "lang": "tr"}];
+    var alt = "CV page";
+    var dlg = document.querySelector(".cv-dialog"), open = document.querySelector("[data-cv-open]");
+    if (!dlg || !dlg.showModal || !open) return;
+    var img = dlg.querySelector(".cv-dialog-page img"), dl = dlg.querySelector("[data-cv-dl]");
+    var langs = dlg.querySelectorAll("[data-cv-lang]");
+    function show(i) {
+      var c = cvs[i];
+      img.src = c.img; img.alt = alt + " (" + c.text + ")";
+      dl.href = c.pdf; dl.hreflang = c.lang; dl.firstChild.nodeValue = c.text + " ";
+      langs.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.cvLang == i ? "true" : "false"); });
+    }
+    open.addEventListener("click", function (e) {
+      e.preventDefault(); show(0); dlg.showModal(); dlg.querySelector(".cv-dialog-page").scrollTop = 0;
+    });
+    langs.forEach(function (b) { b.addEventListener("click", function () { show(+b.dataset.cvLang); }); });
+    dlg.querySelector("[data-cv-close]").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  })();
+  </script>
   
 
   <div class="prose"><p>I&rsquo;m Enes Dönmez. My family is from Yozgat; I was born in Istanbul in 2007 and I live in Istanbul. I&rsquo;m a second-year Social Work
@@ -306,7 +352,7 @@ valuable of them.</p>
       <summary>
     <span class="tl-head">
       <span class="tl-title" role="heading" aria-level="3">Wheelchair Vlog</span>
-      <span class="tl-years">2026 – present</span>
+      <span class="tl-years">2025 – present</span>
     </span>
     <span class="tl-place">Content creator · TikTok and Instagram</span>
     <span class="tl-detail">Nearly 3 million views in total</span><span class="tl-toggle" aria-hidden="true"></span></summary>

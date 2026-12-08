@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "_a11y_icon.html" as ico %}
 {% block title %}{{ page.title }} | {{ site.name }}{% endblock %}
 {% block description %}{{ page.meta.description or site.description }}{% endblock %}
 {% block jsonld %}
@@ -13,18 +14,65 @@
   </div>
 
   {% if site.cv_file %}
-  {%- set cv_tr = {"href": site.cv_file, "text": tx.cv_tr, "lang": "tr"} %}
-  {%- set cv_en = {"href": site.cv_file_en, "text": tx.cv_en, "lang": "en"} %}
+  {%- set cv_tr = {"href": site.cv_file, "text": tx.cv_tr, "lang": "tr", "short": "Türkçe"} %}
+  {%- set cv_en = {"href": site.cv_file_en, "text": tx.cv_en, "lang": "en", "short": "English"} %}
   {%- set cvs = ([cv_en, cv_tr] if lang == "en" else [cv_tr, cv_en]) | selectattr("href") | list %}
+  {%- set first = cvs[0] %}
   <div class="cv-box">
-    <div>
-      <p class="cv-title">{{ tx.cv_title }}</p>
-      <p class="muted">{{ tx.cv_sub2 if cvs | length > 1 else tx.cv_sub }}{% if site.cv and site.cv.updated %}, {{ tx.cv_updated }} {{ site.cv.updated }}{% endif %}.</p>
-    </div>
-    <div class="cv-buttons">
-      {% for c in cvs %}<a class="button{% if not loop.first %} button-ghost{% endif %}" href="{{ root }}{{ c.href }}" hreflang="{{ c.lang }}" download>{{ c.text }} <span aria-hidden="true">↓</span></a>{% endfor %}
+    <a class="cv-preview" href="{{ root }}{{ first.href }}" target="_blank" rel="noopener" hreflang="{{ first.lang }}" data-cv-open aria-label="{{ tx.cv_preview }}: {{ first.text }}">
+      <img src="{{ root }}{{ first.href | replace('.pdf', '.webp') }}" alt="" width="480" height="679" loading="lazy">
+      <span class="cv-preview-label" aria-hidden="true">{{ tx.cv_preview }}</span>
+    </a>
+    <div class="cv-body">
+      <div>
+        <p class="cv-title">{{ tx.cv_title }}</p>
+        <p class="muted">{{ tx.cv_sub2 if cvs | length > 1 else tx.cv_sub }}{% if site.cv and site.cv.updated %}, {{ tx.cv_updated }} {{ site.cv.updated }}{% endif %}.</p>
+      </div>
+      <div class="cv-buttons">
+        {% for c in cvs %}<a class="button{% if not loop.first %} button-ghost{% endif %}" href="{{ root }}{{ c.href }}" hreflang="{{ c.lang }}" download>{{ c.text }} <span aria-hidden="true">↓</span></a>{% endfor %}
+      </div>
     </div>
   </div>
+
+  <dialog class="cv-dialog" aria-labelledby="cv-dialog-title">
+    <div class="cv-dialog-head">
+      <h2 id="cv-dialog-title">{{ tx.cv_title }}</h2>
+      {% if cvs | length > 1 %}
+      <div class="cv-dialog-langs" role="group" aria-label="{{ tx.cv_lang }}">
+        {% for c in cvs %}<button type="button" data-cv-lang="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" lang="{{ c.lang }}">{{ c.short }}</button>{% endfor %}
+      </div>
+      {% endif %}
+      <button type="button" class="cv-dialog-close" data-cv-close aria-label="{{ tx.cv_close }}">{{ ico.icon("close") }}</button>
+    </div>
+    <div class="cv-dialog-page">
+      <img src="" alt="" width="1191" height="1685">
+    </div>
+    <div class="cv-dialog-foot">
+      <a class="button" href="{{ root }}{{ first.href }}" hreflang="{{ first.lang }}" download data-cv-dl>{{ first.text }} <span aria-hidden="true">↓</span></a>
+    </div>
+  </dialog>
+  <script>
+  (function () {
+    var cvs = [{% for c in cvs %}{"pdf": {{ (root ~ c.href) | tojson }}, "img": {{ (root ~ c.href | replace('.pdf', '-buyuk.webp')) | tojson }}, "text": {{ c.text | tojson }}, "lang": {{ c.lang | tojson }}}{% if not loop.last %},{% endif %}{% endfor %}];
+    var alt = {{ tx.cv_alt | tojson }};
+    var dlg = document.querySelector(".cv-dialog"), open = document.querySelector("[data-cv-open]");
+    if (!dlg || !dlg.showModal || !open) return;
+    var img = dlg.querySelector(".cv-dialog-page img"), dl = dlg.querySelector("[data-cv-dl]");
+    var langs = dlg.querySelectorAll("[data-cv-lang]");
+    function show(i) {
+      var c = cvs[i];
+      img.src = c.img; img.alt = alt + " (" + c.text + ")";
+      dl.href = c.pdf; dl.hreflang = c.lang; dl.firstChild.nodeValue = c.text + " ";
+      langs.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.cvLang == i ? "true" : "false"); });
+    }
+    open.addEventListener("click", function (e) {
+      e.preventDefault(); show(0); dlg.showModal(); dlg.querySelector(".cv-dialog-page").scrollTop = 0;
+    });
+    langs.forEach(function (b) { b.addEventListener("click", function () { show(+b.dataset.cvLang); }); });
+    dlg.querySelector("[data-cv-close]").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  })();
+  </script>
   {% endif %}
 
   <div class="prose">{{ page.html | safe }}</div>
