@@ -2,6 +2,8 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8">
+  
+  <script>try{var a=JSON.parse(localStorage.getItem("erisim")||"{}"),c=document.documentElement.classList;if(a.size)c.add("a11y-size-"+a.size);["contrast","still","links","spacing"].forEach(function(k){if(a[k])c.add("a11y-"+k)})}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Etiket: teknoloji | Enes Dönmez</title>
   <meta name="description" content="Enes Dönmez: İZÜ Sosyal Hizmet öğrencisi ve En2Studios kurucusu.">
@@ -40,8 +42,9 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" as="style">
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="../../static/style.css?v=f533b699">
-  <script src="../../static/bg.js?v=f533b699" defer></script>
+  <link rel="stylesheet" href="../../static/style.css?v=861a4eee">
+  <script src="../../static/bg.js?v=861a4eee" defer></script>
+  <script src="../../static/erisim.js?v=861a4eee" defer></script>
 </head>
 <body class="">
   <canvas class="bg-field" aria-hidden="true"></canvas>
@@ -52,6 +55,32 @@
       <nav aria-label="Ana menü">
         <a href="../../hakkimda/">Hakkımda</a><a href="../../projeler/">Projeler</a><a href="../../blog/">Yazılar</a><a href="../../iletisim/">İletişim</a>
       </nav>
+      <div class="a11y">
+        <button type="button" class="a11y-btn" aria-expanded="false" aria-controls="a11y-panel" title="Erişilebilirlik ayarları">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="4" r="2" fill="currentColor"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0l-3.5 6.5M12 15l3.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="sr-only">Erişilebilirlik ayarları</span>
+        </button>
+        <div class="a11y-panel" id="a11y-panel" role="group" aria-labelledby="a11y-title" hidden>
+          <p class="a11y-title" id="a11y-title">Erişilebilirlik</p>
+          <fieldset class="a11y-size">
+            <legend>Yazı boyutu</legend>
+            <button type="button" data-size="0" aria-pressed="false" style="font-size: 0.95rem">Normal</button><button type="button" data-size="1" aria-pressed="false" style="font-size: 1.1rem">Büyük</button><button type="button" data-size="2" aria-pressed="false" style="font-size: 1.25rem">Çok büyük</button>
+          </fieldset>
+          
+          <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="contrast"><span class="a11y-track" aria-hidden="true"></span>Yüksek kontrast</button>
+          
+          <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="still"><span class="a11y-track" aria-hidden="true"></span>Hareketi durdur</button>
+          
+          <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="links"><span class="a11y-track" aria-hidden="true"></span>Linkleri vurgula</button>
+          
+          <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="spacing"><span class="a11y-track" aria-hidden="true"></span>Geniş satır ve harf aralığı</button>
+          
+          <div class="a11y-foot">
+            <button type="button" class="a11y-reset">Sıfırla</button>
+            <button type="button" class="a11y-close">Kapat</button>
+          </div>
+        </div>
+      </div>
       <a class="lang-switch" href="../../en/blog/" hreflang="en" lang="en" title="English" data-lang="en">EN</a>
     </div>
   </header>

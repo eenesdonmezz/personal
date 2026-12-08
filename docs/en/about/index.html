@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  
+  <script>try{var a=JSON.parse(localStorage.getItem("erisim")||"{}"),c=document.documentElement.classList;if(a.size)c.add("a11y-size-"+a.size);["contrast","still","links","spacing"].forEach(function(k){if(a[k])c.add("a11y-"+k)})}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About | Enes Dönmez</title>
   <meta name="description" content="Enes Dönmez: Social Work student at İZÜ and founder of En2Studios. Education, experience and CV.">
@@ -42,8 +44,9 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" as="style">
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="../../static/style.css?v=f533b699">
-  <script src="../../static/bg.js?v=f533b699" defer></script>
+  <link rel="stylesheet" href="../../static/style.css?v=861a4eee">
+  <script src="../../static/bg.js?v=861a4eee" defer></script>
+  <script src="../../static/erisim.js?v=861a4eee" defer></script>
 </head>
 <body class="">
   <canvas class="bg-field" aria-hidden="true"></canvas>
@@ -54,6 +57,32 @@
       <nav aria-label="Main menu">
         <a href="../../en/about/" aria-current="page">About</a><a href="../../en/projects/">Projects</a><a href="../../en/blog/">Posts</a><a href="../../en/contact/">Contact</a>
       </nav>
+      <div class="a11y">
+        <button type="button" class="a11y-btn" aria-expanded="false" aria-controls="a11y-panel" title="Accessibility settings">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="4" r="2" fill="currentColor"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0l-3.5 6.5M12 15l3.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="sr-only">Accessibility settings</span>
+        </button>
+        <div class="a11y-panel" id="a11y-panel" role="group" aria-labelledby="a11y-title" hidden>
+          <p class="a11y-title" id="a11y-title">Accessibility</p>
+          <fieldset class="a11y-size">
+            <legend>Text size</legend>
+            <button type="button" data-size="0" aria-pressed="false" style="font-size: 0.95rem">Normal</button><button type="button" data-size="1" aria-pressed="false" style="font-size: 1.1rem">Large</button><button type="button" data-size="2" aria-pressed="false" style="font-size: 1.25rem">Extra large</button>
+          </fieldset>
+          
+          <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="contrast"><span class="a11y-track" aria-hidden="true"></span>High contrast</button>
+          
+          <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="still"><span class="a11y-track" aria-hidden="true"></span>Stop motion</button>
+          
+          <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="links"><span class="a11y-track" aria-hidden="true"></span>Highlight links</button>
+          
+          <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="spacing"><span class="a11y-track" aria-hidden="true"></span>Wider line and letter spacing</button>
+          
+          <div class="a11y-foot">
+            <button type="button" class="a11y-reset">Reset</button>
+            <button type="button" class="a11y-close">Close</button>
+          </div>
+        </div>
+      </div>
       <a class="lang-switch" href="../../hakkimda/" hreflang="tr" lang="tr" title="Türkçe" data-lang="tr">TR</a>
     </div>
   </header>
@@ -194,7 +223,7 @@ valuable of them.</p>
     <span class="tl-place">Founder</span>
     <span class="tl-detail">Game and digital product studio</span><span class="tl-toggle" aria-hidden="true"></span></summary>
       <div class="tl-more">
-        <p>As founder of the studio I started with friends, I take part in planning and running our work. We build games, digital products for businesses and websites. Our first game is in development.</p>
+        <p>A game and digital product studio I founded with friends.</p>
         <p><a href="../../en/projects/en2studios/">Project page</a></p>
       </div>
     </details>

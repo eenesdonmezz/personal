@@ -466,3 +466,78 @@ html, body { overflow-x: clip; }
    başlığın genişliğine göre küçülür ("Dönmez" ≈ 3.4-3.7em genişliğinde). */
 .name { container-type: inline-size; }
 .name-line { white-space: nowrap; font-size: min(1em, 25cqi); }
+
+/* ---------- Erişilebilirlik menüsü ---------- */
+.a11y { position: relative; }
+.nav { z-index: 5; } /* açılan menü sayfa içeriğinin üstünde kalsın */
+.a11y-btn {
+  width: 2.5rem; height: 2.5rem; display: inline-grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink);
+}
+.a11y-btn:hover, .a11y-btn[aria-expanded="true"] { border-color: var(--yellow); color: var(--yellow); }
+.a11y-panel {
+  position: absolute; right: 0; top: calc(100% + .5rem); z-index: 40;
+  width: min(20rem, calc(100vw - 2rem)); padding: 1rem;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.45);
+  font-size: 1rem;
+}
+.a11y-panel[hidden] { display: none; }
+.a11y-title { font-family: var(--display); font-weight: 700; font-size: 1.15rem; margin: 0 0 .75rem; }
+.a11y-panel button { font: inherit; color: inherit; cursor: pointer; }
+.a11y-size { border: 0; padding: 0; margin: 0 0 .75rem; display: flex; gap: .4rem; flex-wrap: wrap; }
+.a11y-size legend { font-weight: 700; margin-bottom: .4rem; padding: 0; }
+.a11y-size button {
+  flex: 1; min-height: 2.75rem; padding: .3rem .5rem; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--bg); font-weight: 700;
+}
+.a11y-size button[aria-pressed="true"] { border: 2px solid var(--yellow); color: var(--yellow); }
+.a11y-toggle {
+  display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 2.75rem;
+  padding: .35rem 0; border: 0; background: none; text-align: left;
+}
+.a11y-track {
+  flex: none; width: 2.6rem; height: 1.5rem; border-radius: 999px; position: relative;
+  background: var(--bg); border: 2px solid var(--muted);
+}
+.a11y-track::after {
+  content: ""; position: absolute; top: .15rem; left: .15rem; width: .9rem; height: .9rem;
+  border-radius: 50%; background: var(--muted); transition: transform .15s;
+}
+.a11y-toggle[aria-checked="true"] .a11y-track { border-color: var(--yellow); background: color-mix(in srgb, var(--yellow) 25%, var(--bg)); }
+.a11y-toggle[aria-checked="true"] .a11y-track::after { transform: translateX(1.1rem); background: var(--yellow); }
+.a11y-foot { display: flex; justify-content: space-between; gap: .5rem; margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+.a11y-foot button { min-height: 2.5rem; padding: .3rem .9rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); }
+.a11y-foot button:hover, .a11y-size button:hover { border-color: var(--blue); }
+
+/* Yazı boyutu: bütün ölçüler rem olduğu için kök boyutu büyütmek yeter */
+html.a11y-size-1 { font-size: 115%; }
+html.a11y-size-2 { font-size: 130%; }
+
+/* Yüksek kontrast: saf siyah zemin, beyaz yazı, daha parlak vurgu renkleri */
+html.a11y-contrast {
+  --bg: #000; --surface: #0a0a0a; --ink: #fff; --muted: #e8e8e8; --line: #bdbdbd;
+  --blue: #b4c4ff; --yellow: #ffd84d; --yellow-ink: #ffd84d; --footer-bg: #000; --footer-ink: #fff;
+}
+html.a11y-contrast .bg-field, html.a11y-contrast .hero::before { display: none; }
+html.a11y-contrast .card, html.a11y-contrast .card a { border-color: var(--line); }
+
+/* Hareketi durdur: animasyon ve geçişler kapanır */
+html.a11y-still *, html.a11y-still *::before, html.a11y-still *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+html.a11y-still .card a:hover { transform: none !important; }
+
+/* Linkleri vurgula */
+html.a11y-links a { text-decoration: underline !important; text-decoration-thickness: 2px !important; text-underline-offset: .2em; }
+html.a11y-links a:not(.brand):not(.lang-switch):not(.button) { background: color-mix(in srgb, var(--yellow) 18%, transparent); border-radius: 3px; }
+
+/* Geniş satır ve harf aralığı (disleksi dostu okuma) */
+html.a11y-spacing body { line-height: 1.9; letter-spacing: .05em; word-spacing: .12em; }
+html.a11y-spacing p, html.a11y-spacing li { line-height: 1.9; }
+@media (max-width: 760px) {
+  /* Telefonda menü ekranın sağ kenarına hizalansın, taşmasın */
+  .nav-right { position: relative; }
+  .a11y { position: static; }
+  .a11y-panel { width: min(22rem, 100%); }
+}

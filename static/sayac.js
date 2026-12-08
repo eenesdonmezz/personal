@@ -4,6 +4,7 @@
 (function () {
   if (!("IntersectionObserver" in window)) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (document.documentElement.classList.contains("a11y-still")) return;
   var els = document.querySelectorAll(".video-views strong");
   if (!els.length) return;
   var DURATION = 1600;

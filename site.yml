@@ -119,7 +119,7 @@ experience:
     detail: "Oyun ve dijital ürün stüdyosu"
     current: true
     more: |
-      Arkadaşlarımla kurduğum stüdyoda kurucu olarak işlerin planlanmasında ve yürütülmesinde yer alıyorum. Oyun geliştirme, işletmeler için dijital ürünler ve web siteleri üzerine çalışıyoruz. İlk oyunumuz geliştirme aşamasında.
+      Arkadaşlarımla kurduğum oyun ve dijital ürün stüdyosu.
     link: { text: "Proje sayfası", href: "projeler/en2studios/" }
   - title: "Tekerlekli Sandalye Vlog"
     place: "İçerik üreticisi · TikTok ve Instagram"
@@ -209,7 +209,7 @@ en:
       detail: "Game and digital product studio"
       current: true
       more: |
-        As founder of the studio I started with friends, I take part in planning and running our work. We build games, digital products for businesses and websites. Our first game is in development.
+        A game and digital product studio I founded with friends.
       link: { text: "Project page", href: "en/projects/en2studios/" }
     - title: "Wheelchair Vlog"
       place: "Content creator · TikTok and Instagram"

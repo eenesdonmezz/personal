@@ -185,6 +185,11 @@ LANGS = {
             "blog_intro": "Üniversite, teknoloji, hobiler ve seyahat üzerine yazılar.",
             "projects_intro": "Kurduğum ve üzerinde çalıştığım işler.",
             "now": "Devam ediyor",
+            "a11y_btn": "Erişilebilirlik ayarları", "a11y_title": "Erişilebilirlik",
+            "a11y_size": "Yazı boyutu", "a11y_size_opts": ["Normal", "Büyük", "Çok büyük"],
+            "a11y_contrast": "Yüksek kontrast", "a11y_still": "Hareketi durdur",
+            "a11y_links": "Linkleri vurgula", "a11y_spacing": "Geniş satır ve harf aralığı",
+            "a11y_reset": "Sıfırla", "a11y_close": "Kapat",
         },
     },
     "en": {
@@ -209,6 +214,11 @@ LANGS = {
             "blog_intro": "Posts about university, technology, hobbies and travel.",
             "projects_intro": "Things I have founded and worked on.",
             "now": "Ongoing",
+            "a11y_btn": "Accessibility settings", "a11y_title": "Accessibility",
+            "a11y_size": "Text size", "a11y_size_opts": ["Normal", "Large", "Extra large"],
+            "a11y_contrast": "High contrast", "a11y_still": "Stop motion",
+            "a11y_links": "Highlight links", "a11y_spacing": "Wider line and letter spacing",
+            "a11y_reset": "Reset", "a11y_close": "Close",
         },
     },
 }
@@ -224,7 +234,7 @@ def build() -> None:
     env.filters["slugify"] = slugify
     env.filters["umlaut"] = umlaut
     # Stil ve betik değişince adres de değişsin: tarayıcılar eski dosyayı kullanmasın
-    asset_v = hashlib.md5(b"".join((STATIC / f).read_bytes() for f in ("style.css", "bg.js", "sayac.js"))).hexdigest()[:8]
+    asset_v = hashlib.md5(b"".join((STATIC / f).read_bytes() for f in ("style.css", "bg.js", "sayac.js", "erisim.js"))).hexdigest()[:8]
     env.globals.update(year=date.today().year, asset_v=asset_v)
 
     # Klasörün kendisini değil içini temizle: Windows'ta açık bir sunucu
