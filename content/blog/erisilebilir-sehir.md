@@ -2,7 +2,7 @@
 title: "Tekerlekli sandalyeyle İngiltere: Erişilebilirlik üzerine notlar"
 date: 2026-11-23
 description: "Engelli bir sosyal hizmet öğrencisi olarak İngiltere'de trende, otobüste ve sokakta gördüğüm erişilebilirlik ve Türkiye için çıkardığım dersler."
-tags: [sosyal hizmet, erişilebilirlik, seyahat]
+tags: [erişilebilirlik, sosyal hizmet]
 ---
 
 İngiltere'de EC English'te bir aydan biraz uzun süren bir dil eğitimi

@@ -1,5 +1,5 @@
 ---
-title: "En2Studios"
+title: "EN2Studios"
 kind: "Kurucu · Oyun ve dijital ürün stüdyosu"
 description: "Oyunlar, işletmeler için dijital ürünler ve web siteleri geliştiren stüdyo. İlk oyun geliştirme aşamasında."
 side: yellow
@@ -9,7 +9,7 @@ link: "https://www.en2studios.com"
 link_text: "en2studios.com"
 ---
 
-En2Studios, arkadaşlarımla birlikte kurduğum bir oyun ve dijital ürün
+EN2Studios, arkadaşlarımla birlikte kurduğum bir oyun ve dijital ürün
 stüdyosu. Stüdyonun kurucusu olarak işlerin planlanmasında ve
 yürütülmesinde yer alıyorum.
 

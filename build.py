@@ -231,7 +231,7 @@ LANGS = {
         "projects": "projeler",
         "months": TR_MONTHS,
         "t": {
-            "skip": "İçeriğe geç", "menu": "Ana menü", "a11y_more": "Erişilebilirlik özellikleri",
+            "skip": "İçeriğe geç", "menu": "Ana menü", "menu_btn": "Menü", "a11y_more": "Erişilebilirlik özellikleri",
             "switch_label": "EN", "switch_title": "English",
             "footer_cta": "İş birliği ve başvurular için:",
             "a11y_note": "Bu site erişilebilirlik gözetilerek hazırlandı: okunabilirlik için tasarlanmış yazı tipi, yüksek renk kontrastı ve klavyeyle gezinme.",
@@ -257,7 +257,7 @@ LANGS = {
         "months": ["January", "February", "March", "April", "May", "June", "July",
                    "August", "September", "October", "November", "December"],
         "t": {
-            "skip": "Skip to content", "menu": "Main menu", "a11y_more": "Accessibility features",
+            "skip": "Skip to content", "menu": "Main menu", "menu_btn": "Menu", "a11y_more": "Accessibility features",
             "switch_label": "TR", "switch_title": "Türkçe",
             "footer_cta": "For collaborations and opportunities:",
             "a11y_note": "This site was built with accessibility in mind: a typeface designed for legibility, high colour contrast and keyboard navigation.",

@@ -205,3 +205,29 @@
     opened = [];
   });
 })();
+
+/* Telefonda açılır ana menü */
+(function () {
+  var btn = document.querySelector(".menu-btn");
+  var nav = document.getElementById("ana-menu");
+  if (!btn || !nav) return;
+  var a11yBtn = document.querySelector(".a11y-btn");
+  function open(show) {
+    nav.classList.toggle("open", show);
+    btn.setAttribute("aria-expanded", String(show));
+    if (show) {
+      // erişilebilirlik paneli açıksa kapansın
+      var p = document.getElementById("a11y-panel");
+      if (p && !p.hidden && a11yBtn) { p.hidden = true; a11yBtn.setAttribute("aria-expanded", "false"); }
+      var first = nav.querySelector("a"); if (first) first.focus();
+    }
+  }
+  btn.addEventListener("click", function () { open(!nav.classList.contains("open")); });
+  if (a11yBtn) a11yBtn.addEventListener("click", function () { open(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav.classList.contains("open")) { open(false); btn.focus(); }
+  });
+  document.addEventListener("click", function (e) {
+    if (nav.classList.contains("open") && !e.target.closest(".menu-btn") && !e.target.closest("#ana-menu")) open(false);
+  });
+})();

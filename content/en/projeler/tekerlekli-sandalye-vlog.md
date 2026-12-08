@@ -16,22 +16,20 @@ raise awareness.
 
 ## In numbers
 
-- More than **1.2 million views** in total across TikTok and Instagram
-- Most viewed video: **633,000** views (TikTok and Instagram)
-- More than 600 followers on Instagram
+- More than **4.5 million views** in total: about 3 million on Instagram
+  and about 1.5 million on TikTok
+- Most viewed video: **633,000** views
+- **650** followers on Instagram
 
-## Featured videos
+My most watched videos are on the [home page](../../#videolar).
 
-- **My first train journey in England as a wheelchair user:** I took the
-  train to see how accessible public transport is. 633K views.
-  [TikTok](https://www.tiktok.com/@enesdnmz8/video/7678642932815383816) ·
-  [Instagram](https://www.instagram.com/enesdnmz_8/reel/Dcifc2HtDmQ/)
-- **Taking the bus in England:** "Not just transport for me, but a road to
-  freedom." 179K views.
-  [TikTok](https://www.tiktok.com/@enesdnmz8/video/7679750716730215688) ·
-  [Instagram](https://www.instagram.com/enesdnmz_8/reel/DcqLEQ3tqUG/)
-- **Watch till the end:** awareness for a barrier-free Istanbul. 173K views.
-  [TikTok](https://www.tiktok.com/@enesdnmz8/video/7645294520191503634)
+## Why I started
+
+I use a wheelchair, and I experience how accessible a city is directly,
+every day. When I could take trains and buses in England without needing
+anyone, I saw once again how much that matters, and I wanted to share it.
+The attention the videos received shows that people are curious about
+accessibility and want to talk about it.
 
 ## Topics
 
@@ -39,6 +37,10 @@ raise awareness.
 - Travelling and studying abroad as a disabled person
 - Daily life and physiotherapy
 - Awareness: questions not to ask a wheelchair user
+
+## Related post
+
+[England by wheelchair: Notes on accessibility](../../blog/erisilebilir-sehir/)
 
 ## Accounts
 

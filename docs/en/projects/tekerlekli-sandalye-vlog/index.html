@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   
-  <script>try{var a=JSON.parse(localStorage.getItem("erisim")||"{}"),c=document.documentElement.classList;for(var k in a){if(a[k]===true)c.add("a11y-"+k);else if(a[k])c.add("a11y-"+k+"-"+a[k])}}catch(e){}</script>
+  <script>document.documentElement.classList.add("js");try{var a=JSON.parse(localStorage.getItem("erisim")||"{}"),c=document.documentElement.classList;for(var k in a){if(a[k]===true)c.add("a11y-"+k);else if(a[k])c.add("a11y-"+k+"-"+a[k])}}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wheelchair Vlog | Enes Dönmez</title>
   <meta name="description" content="Videos about daily life, travel and accessibility as a wheelchair user.">
@@ -44,9 +44,9 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" as="style">
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="../../../static/style.css?v=d1f98a25">
-  <script src="../../../static/bg.js?v=d1f98a25" defer></script>
-  <script src="../../../static/erisim.js?v=d1f98a25" defer></script>
+  <link rel="stylesheet" href="../../../static/style.css?v=7f6e6161">
+  <script src="../../../static/bg.js?v=7f6e6161" defer></script>
+  <script src="../../../static/erisim.js?v=7f6e6161" defer></script>
 </head>
 <body class="">
   <canvas class="bg-field" aria-hidden="true"></canvas>
@@ -54,7 +54,11 @@
   <header class="nav">
     <a class="brand" href="../../../en/">Enes<span class="brand-dots" aria-hidden="true"><i class="b"></i><i class="y"></i></span></a>
     <div class="nav-right">
-      <nav aria-label="Main menu">
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="ana-menu">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span>Menu</span>
+      </button>
+      <nav id="ana-menu" aria-label="Main menu">
         <a href="../../../en/about/">About</a><a href="../../../en/projects/" aria-current="page">Projects</a><a href="../../../en/blog/">Posts</a><a href="../../../en/contact/">Contact</a>
       </nav>
       <div class="a11y">
@@ -191,23 +195,18 @@ make visible what makes life easier or harder for disabled people, and to
 raise awareness.</p>
 <h2 id="in-numbers">In numbers</h2>
 <ul>
-<li>More than <strong>1.2 million views</strong> in total across TikTok and Instagram</li>
-<li>Most viewed video: <strong>633,000</strong> views (TikTok and Instagram)</li>
-<li>More than 600 followers on Instagram</li>
+<li>More than <strong>4.5 million views</strong> in total: about 3 million on Instagram
+  and about 1.5 million on TikTok</li>
+<li>Most viewed video: <strong>633,000</strong> views</li>
+<li><strong>650</strong> followers on Instagram</li>
 </ul>
-<h2 id="featured-videos">Featured videos</h2>
-<ul>
-<li><strong>My first train journey in England as a wheelchair user:</strong> I took the
-  train to see how accessible public transport is. 633K views.
-  <a href="https://www.tiktok.com/@enesdnmz8/video/7678642932815383816">TikTok</a> ·
-  <a href="https://www.instagram.com/enesdnmz_8/reel/Dcifc2HtDmQ/">Instagram</a></li>
-<li><strong>Taking the bus in England:</strong> &ldquo;Not just transport for me, but a road to
-  freedom.&rdquo; 179K views.
-  <a href="https://www.tiktok.com/@enesdnmz8/video/7679750716730215688">TikTok</a> ·
-  <a href="https://www.instagram.com/enesdnmz_8/reel/DcqLEQ3tqUG/">Instagram</a></li>
-<li><strong>Watch till the end:</strong> awareness for a barrier-free Istanbul. 173K views.
-  <a href="https://www.tiktok.com/@enesdnmz8/video/7645294520191503634">TikTok</a></li>
-</ul>
+<p>My most watched videos are on the <a href="../../#videolar">home page</a>.</p>
+<h2 id="why-i-started">Why I started</h2>
+<p>I use a wheelchair, and I experience how accessible a city is directly,
+every day. When I could take trains and buses in England without needing
+anyone, I saw once again how much that matters, and I wanted to share it.
+The attention the videos received shows that people are curious about
+accessibility and want to talk about it.</p>
 <h2 id="topics">Topics</h2>
 <ul>
 <li>Accessibility in public transport and in the city (Istanbul and England)</li>
@@ -215,6 +214,8 @@ raise awareness.</p>
 <li>Daily life and physiotherapy</li>
 <li>Awareness: questions not to ask a wheelchair user</li>
 </ul>
+<h2 id="related-post">Related post</h2>
+<p><a href="../../blog/erisilebilir-sehir/">England by wheelchair: Notes on accessibility</a></p>
 <h2 id="accounts">Accounts</h2>
 <ul>
 <li>TikTok: <a href="https://www.tiktok.com/@enesdnmz8">@enesdnmz8</a></li>

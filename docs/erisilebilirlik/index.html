@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   
-  <script>try{var a=JSON.parse(localStorage.getItem("erisim")||"{}"),c=document.documentElement.classList;for(var k in a){if(a[k]===true)c.add("a11y-"+k);else if(a[k])c.add("a11y-"+k+"-"+a[k])}}catch(e){}</script>
+  <script>document.documentElement.classList.add("js");try{var a=JSON.parse(localStorage.getItem("erisim")||"{}"),c=document.documentElement.classList;for(var k in a){if(a[k]===true)c.add("a11y-"+k);else if(a[k])c.add("a11y-"+k+"-"+a[k])}}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Erişilebilirlik | Enes Dönmez</title>
   <meta name="description" content="Bu sitenin erişilebilirlik özellikleri, erişilebilirlik menüsü, hedeflenen standart ve geri bildirim yolu.">
@@ -44,9 +44,9 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" as="style">
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="../static/style.css?v=d1f98a25">
-  <script src="../static/bg.js?v=d1f98a25" defer></script>
-  <script src="../static/erisim.js?v=d1f98a25" defer></script>
+  <link rel="stylesheet" href="../static/style.css?v=7f6e6161">
+  <script src="../static/bg.js?v=7f6e6161" defer></script>
+  <script src="../static/erisim.js?v=7f6e6161" defer></script>
 </head>
 <body class="">
   <canvas class="bg-field" aria-hidden="true"></canvas>
@@ -54,7 +54,11 @@
   <header class="nav">
     <a class="brand" href="../">Enes<span class="brand-dots" aria-hidden="true"><i class="b"></i><i class="y"></i></span></a>
     <div class="nav-right">
-      <nav aria-label="Ana menü">
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="ana-menu">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span>Menü</span>
+      </button>
+      <nav id="ana-menu" aria-label="Ana menü">
         <a href="../hakkimda/">Hakkımda</a><a href="../projeler/">Projeler</a><a href="../blog/">Yazılar</a><a href="../iletisim/">İletişim</a>
       </nav>
       <div class="a11y">

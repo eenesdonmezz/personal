@@ -4,7 +4,7 @@ name: "Enes Dönmez"
 first_name: "Enes"
 last_name: "Dönmez"     # içindeki "ö" ana sayfada iki renkli noktayla çizilir
 handle: "enes dönmez"
-description: "Enes Dönmez: İZÜ Sosyal Hizmet öğrencisi ve En2Studios kurucusu."
+description: "Enes Dönmez: İZÜ Sosyal Hizmet öğrencisi ve EN2Studios kurucusu."
 # Fotoğraf: proje klasörüne "profil.jpg" (veya .png/.webp) koyman yeterli.
 
 # GitHub Pages adresi (RSS, sitemap ve paylaşım önizlemeleri için).
@@ -20,7 +20,7 @@ og_image_alt: "Enes Dönmez, Londra'da Westminster Köprüsü ve Big Ben önünd
 # Hakkımda sayfasında indirme düğmesi kendiliğinden çıkar.
 cv:
   file: "static/cv/enes-donmez-cv.pdf"
-  updated: "Kasım 2026"  # örn. "Kasım 2026"; boşsa gösterilmez
+  updated: "Aralık 2026"  # örn. "Kasım 2026"; boşsa gösterilmez
 
 # Ana sayfadaki iki alan. Renkler "ö"nün noktalarıyla eşleşir.
 lanes:
@@ -30,7 +30,7 @@ lanes:
     detail: "İstanbul Sabahattin Zaim Üniversitesi, 2. sınıf"
   - color: "yellow"
     place: "Stüdyo"
-    title: "En2Studios"
+    title: "EN2Studios"
     detail: "Kurucu. Oyunlar ve dijital ürünler"
     href: "https://www.en2studios.com"
 
@@ -45,7 +45,7 @@ links:
   - { text: "GitHub",  href: "https://github.com/eenesdonmezz" }
   - { text: "LinkedIn", href: "https://www.linkedin.com/in/enes-d%C3%B6nmez-78242a3a4/" }
   - { text: "Instagram", href: "https://www.instagram.com/enesdnmz7/" }
-  - { text: "En2Studios", href: "https://www.en2studios.com" }
+  - { text: "EN2Studios", href: "https://www.en2studios.com" }
   - { text: "E-posta", href: "mailto:ed.donmez3466@gmail.com" }
 
 # İletişim sayfasındaki kartlar. href boşsa kart "eklenecek" diye soluk görünür;
@@ -53,7 +53,7 @@ links:
 contact:
   - { name: "E-posta",    handle: "ed.donmez3466@gmail.com", href: "mailto:ed.donmez3466@gmail.com" }
   - { name: "GitHub",     handle: "eenesdonmezz",            href: "https://github.com/eenesdonmezz" }
-  - { name: "En2Studios", handle: "en2studios.com",          href: "https://www.en2studios.com" }
+  - { name: "EN2Studios", handle: "en2studios.com",          href: "https://www.en2studios.com" }
   - { name: "LinkedIn",   handle: "Enes Dönmez",             href: "https://www.linkedin.com/in/enes-d%C3%B6nmez-78242a3a4/" }
   - { name: "Instagram",  handle: "@enesdnmz7",               href: "https://www.instagram.com/enesdnmz7/" }
 
@@ -61,7 +61,7 @@ email: "ed.donmez3466@gmail.com"
 
 # Ana sayfadaki "Öne çıkan videolar" bloğu. İzlenmeler TikTok + Instagram toplamı.
 videos_title: "Öne çıkan videolar"
-videos_intro: "Tekerlekli sandalye kullanıcısı olarak erişilebilirlik üzerine ürettiğim içerikler. TikTok ve Instagram'da toplam 1,2 milyondan fazla izlenme."
+videos_intro: "Tekerlekli sandalye kullanıcısı olarak erişilebilirlik üzerine ürettiğim içerikler. TikTok ve Instagram'da toplam 4,5 milyondan fazla izlenme."
 videos_more: { text: "Projeyi incele", href: "projeler/tekerlekli-sandalye-vlog/" }
 videos:
   - views: "633 bin"
@@ -91,12 +91,7 @@ education:
     detail: "2. sınıf"
     current: true
     more: |
-      Bu bölümü seçmemdeki en büyük etken kendimin de engelli olması. Mezun olunca engelli bireylerin bağımsız yaşamına katkı sağlayan bir sosyal hizmet uzmanı olmak istiyorum.
-  - title: "Seçmeli İngilizce Dersi"
-    place: "İstanbul Sabahattin Zaim Üniversitesi"
-    detail: "A1 seviyesi, başarıyla tamamlandı"
-    more: |
-      Üniversitede seçmeli İngilizce dersini A1 seviyesinde başarıyla tamamladım. Bu ders, dil öğrenmeye devam etmem için ilk adım oldu.
+      Mezun olunca engelli bireylerin bağımsız yaşamına katkı sağlayan bir sosyal hizmet uzmanı olmak istiyorum.
   - title: "İngilizce Dil Eğitimi"
     place: "EC English, İngiltere"
     detail: "Bir aydan uzun süren yoğun dil programı · A2 sertifikası"
@@ -114,7 +109,7 @@ education:
 
 # Hakkımda sayfasındaki deneyim listesi (eğitimle aynı görünüm, tıklanınca açılır).
 experience:
-  - title: "En2Studios"
+  - title: "EN2Studios"
     place: "Kurucu"
     detail: "Oyun ve dijital ürün stüdyosu"
     current: true
@@ -123,7 +118,7 @@ experience:
     link: { text: "Proje sayfası", href: "projeler/en2studios/" }
   - title: "Tekerlekli Sandalye Vlog"
     place: "İçerik üreticisi · TikTok ve Instagram"
-    detail: "Toplam 1,2 milyondan fazla izlenme"
+    detail: "Toplam 4,5 milyondan fazla izlenme"
     current: true
     more: |
       TikTok ve Instagram'da tekerlekli sandalye kullanıcısı olarak günlük hayatı, seyahati ve erişilebilirliği anlatıyorum. En çok izlenen videom İngiltere'deki ilk tren deneyimim (633 bin). İstanbul'da da erişilebilirlik ve farkındalık üzerine videolar çekiyorum.
@@ -132,7 +127,7 @@ experience:
 # İngilizce sayfalarda (/en/) yukarıdakilerin yerine geçen alanlar.
 # Burada olmayan her şey Türkçe ayarlardan aynen alınır.
 en:
-  description: "Enes Dönmez: Social Work student at İZÜ and founder of En2Studios."
+  description: "Enes Dönmez: Social Work student at İZÜ and founder of EN2Studios."
   og_image_alt: "Enes Dönmez in London, in front of Westminster Bridge and Big Ben"
   lanes:
     - color: "blue"
@@ -141,7 +136,7 @@ en:
       detail: "Istanbul Sabahattin Zaim University, 2nd year"
     - color: "yellow"
       place: "Studio"
-      title: "En2Studios"
+      title: "EN2Studios"
       detail: "Founder. Games and digital products"
       href: "https://www.en2studios.com"
   nav:
@@ -153,10 +148,10 @@ en:
     - { text: "GitHub",  href: "https://github.com/eenesdonmezz" }
     - { text: "LinkedIn", href: "https://www.linkedin.com/in/enes-d%C3%B6nmez-78242a3a4/" }
     - { text: "Instagram", href: "https://www.instagram.com/enesdnmz7/" }
-    - { text: "En2Studios", href: "https://www.en2studios.com" }
+    - { text: "EN2Studios", href: "https://www.en2studios.com" }
     - { text: "Email", href: "mailto:ed.donmez3466@gmail.com" }
   videos_title: "Featured videos"
-  videos_intro: "Content I create about accessibility as a wheelchair user. More than 1.2 million views across TikTok and Instagram."
+  videos_intro: "Content I create about accessibility as a wheelchair user. More than 4.5 million views across TikTok and Instagram."
   videos_more: { text: "See the project", href: "en/projects/tekerlekli-sandalye-vlog/" }
   videos:
     - views: "633K"
@@ -183,12 +178,7 @@ en:
       detail: "2nd year"
       current: true
       more: |
-        The biggest reason I chose this field is that I am disabled myself. After graduating I want to become a social worker who helps disabled people live independently.
-    - title: "Elective English Course"
-      place: "Istanbul Sabahattin Zaim University"
-      detail: "A1 level, successfully completed"
-      more: |
-        I successfully completed the elective English course at university at A1 level. It was my first step towards continuing to learn the language.
+        After graduating I want to become a social worker who helps disabled people live independently.
     - title: "English Language Course"
       place: "EC English, England"
       detail: "Intensive language programme of just over a month · A2 certificate"
@@ -204,7 +194,7 @@ en:
       more: |
         I went to primary school here.
   experience:
-    - title: "En2Studios"
+    - title: "EN2Studios"
       place: "Founder"
       detail: "Game and digital product studio"
       current: true
@@ -213,7 +203,7 @@ en:
       link: { text: "Project page", href: "en/projects/en2studios/" }
     - title: "Wheelchair Vlog"
       place: "Content creator · TikTok and Instagram"
-      detail: "More than 1.2 million views in total"
+      detail: "More than 4.5 million views in total"
       current: true
       more: |
         On TikTok and Instagram I share daily life, travel and accessibility as a wheelchair user. My most watched video is my first train journey in England (633K views). I also make videos about accessibility and awareness in Istanbul.
@@ -221,6 +211,6 @@ en:
   contact:
     - { name: "Email",      handle: "ed.donmez3466@gmail.com", href: "mailto:ed.donmez3466@gmail.com" }
     - { name: "GitHub",     handle: "eenesdonmezz",            href: "https://github.com/eenesdonmezz" }
-    - { name: "En2Studios", handle: "en2studios.com",          href: "https://www.en2studios.com" }
+    - { name: "EN2Studios", handle: "en2studios.com",          href: "https://www.en2studios.com" }
     - { name: "LinkedIn",   handle: "Enes Dönmez",             href: "https://www.linkedin.com/in/enes-d%C3%B6nmez-78242a3a4/" }
     - { name: "Instagram",  handle: "@enesdnmz7",               href: "https://www.instagram.com/enesdnmz7/" }

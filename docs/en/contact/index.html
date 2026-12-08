@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   
-  <script>try{var a=JSON.parse(localStorage.getItem("erisim")||"{}"),c=document.documentElement.classList;for(var k in a){if(a[k]===true)c.add("a11y-"+k);else if(a[k])c.add("a11y-"+k+"-"+a[k])}}catch(e){}</script>
+  <script>document.documentElement.classList.add("js");try{var a=JSON.parse(localStorage.getItem("erisim")||"{}"),c=document.documentElement.classList;for(var k in a){if(a[k]===true)c.add("a11y-"+k);else if(a[k])c.add("a11y-"+k+"-"+a[k])}}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | Enes Dönmez</title>
   <meta name="description" content="How to reach Enes Dönmez: email, GitHub and other accounts.">
@@ -44,9 +44,9 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" as="style">
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="../../static/style.css?v=d1f98a25">
-  <script src="../../static/bg.js?v=d1f98a25" defer></script>
-  <script src="../../static/erisim.js?v=d1f98a25" defer></script>
+  <link rel="stylesheet" href="../../static/style.css?v=7f6e6161">
+  <script src="../../static/bg.js?v=7f6e6161" defer></script>
+  <script src="../../static/erisim.js?v=7f6e6161" defer></script>
 </head>
 <body class="">
   <canvas class="bg-field" aria-hidden="true"></canvas>
@@ -54,7 +54,11 @@
   <header class="nav">
     <a class="brand" href="../../en/">Enes<span class="brand-dots" aria-hidden="true"><i class="b"></i><i class="y"></i></span></a>
     <div class="nav-right">
-      <nav aria-label="Main menu">
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="ana-menu">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span>Menu</span>
+      </button>
+      <nav id="ana-menu" aria-label="Main menu">
         <a href="../../en/about/">About</a><a href="../../en/projects/">Projects</a><a href="../../en/blog/">Posts</a><a href="../../en/contact/" aria-current="page">Contact</a>
       </nav>
       <div class="a11y">
@@ -201,7 +205,7 @@ the fastest way. My other accounts are below.</p></div>
     <li>
       
       <a class="contact-card" href="https://www.en2studios.com" rel="me noopener" target="_blank">
-        <span class="contact-name">En2Studios</span>
+        <span class="contact-name">EN2Studios</span>
         <span class="contact-handle">en2studios.com</span>
       </a>
       
