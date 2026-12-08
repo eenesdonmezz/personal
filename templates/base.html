@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   {# Erişilebilirlik ayarları sayfa çizilmeden uygulansın (yanıp sönme olmasın) #}
-  <script>try{var a=JSON.parse(localStorage.getItem("erisim")||"{}"),c=document.documentElement.classList;if(a.size)c.add("a11y-size-"+a.size);["contrast","still","links","spacing"].forEach(function(k){if(a[k])c.add("a11y-"+k)})}catch(e){}</script>
+  <script>try{var a=JSON.parse(localStorage.getItem("erisim")||"{}"),c=document.documentElement.classList;for(var k in a){if(a[k]===true)c.add("a11y-"+k);else if(a[k])c.add("a11y-"+k+"-"+a[k])}}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ site.name }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
@@ -61,22 +61,41 @@
         {% for item in site.nav %}<a href="{{ root }}{{ item.href }}"{% if path and path.startswith(item.href) %} aria-current="page"{% endif %}>{{ item.text }}</a>{% endfor %}
       </nav>
       <div class="a11y">
-        <button type="button" class="a11y-btn" aria-expanded="false" aria-controls="a11y-panel" title="{{ tx.a11y_btn }}">
+        <button type="button" class="a11y-btn" aria-expanded="false" aria-controls="a11y-panel" title="{{ tx.a11y.btn }}">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="4" r="2" fill="currentColor"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0l-3.5 6.5M12 15l3.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="sr-only">{{ tx.a11y_btn }}</span>
+          <span class="sr-only">{{ tx.a11y.btn }}</span>
         </button>
-        <div class="a11y-panel" id="a11y-panel" role="group" aria-labelledby="a11y-title" hidden>
-          <p class="a11y-title" id="a11y-title">{{ tx.a11y_title }}</p>
-          <fieldset class="a11y-size">
-            <legend>{{ tx.a11y_size }}</legend>
-            {% for opt in tx.a11y_size_opts %}<button type="button" data-size="{{ loop.index0 }}" aria-pressed="false" style="font-size: {{ [0.95, 1.1, 1.25][loop.index0] }}rem">{{ opt }}</button>{% endfor %}
-          </fieldset>
-          {% for key, label in [("contrast", tx.a11y_contrast), ("still", tx.a11y_still), ("links", tx.a11y_links), ("spacing", tx.a11y_spacing)] %}
-          <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="{{ key }}"><span class="a11y-track" aria-hidden="true"></span>{{ label }}</button>
-          {% endfor %}
+        <div class="a11y-panel" id="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-title" hidden
+             data-lang="{{ 'tr-TR' if lang == 'tr' else 'en-GB' }}" data-msg-speaking="{{ tx.a11y.speaking }}" data-msg-stopped="{{ tx.a11y.stopped }}"
+             data-msg-no-voice="{{ tx.a11y.no_voice }}" data-msg-saved="{{ tx.a11y.saved }}" data-msg-cleared="{{ tx.a11y.cleared }}" data-msg-read-stop="{{ tx.a11y.read_stop }}">
+          <div class="a11y-headrow">
+            <p class="a11y-title" id="a11y-title">{{ tx.a11y.title }}</p>
+            <button type="button" class="a11y-close" aria-label="{{ tx.a11y.close }}"><span aria-hidden="true">✕</span></button>
+          </div>
+          <div class="a11y-scroll">
+            {% for group in tx.a11y.groups %}
+            <section class="a11y-group" aria-labelledby="a11y-g{{ loop.index }}">
+              <p class="a11y-gtitle" id="a11y-g{{ loop.index }}">{{ group.title }}</p>
+              {% for item in group['items'] %}
+              {% if item.choices %}
+              <fieldset class="a11y-choice">
+                <legend>{{ item.label }}</legend>
+                <div class="a11y-seg">
+                {% for val, text in item.choices %}<button type="button" data-set="{{ item.key }}" data-val="{{ val }}" aria-pressed="false">{{ text }}</button>{% endfor %}
+                </div>
+              </fieldset>
+              {% elif item.action %}
+              <button type="button" class="a11y-action" data-action="{{ item.action }}"><span class="a11y-ico" aria-hidden="true">{{ item.icon }}</span><span class="a11y-label" data-default="{{ item.label }}">{{ item.label }}</span></button>
+              {% else %}
+              <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="{{ item.key }}"><span class="a11y-track" aria-hidden="true"></span><span class="a11y-label">{{ item.label }}{% if item.hint %}<small>{{ item.hint }}</small>{% endif %}</span></button>
+              {% endif %}
+              {% endfor %}
+            </section>
+            {% endfor %}
+          </div>
           <div class="a11y-foot">
-            <button type="button" class="a11y-reset">{{ tx.a11y_reset }}</button>
-            <button type="button" class="a11y-close">{{ tx.a11y_close }}</button>
+            <button type="button" class="a11y-reset">{{ tx.a11y.reset }}</button>
+            <p class="a11y-status" role="status" aria-live="polite"></p>
           </div>
         </div>
       </div>

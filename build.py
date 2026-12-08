@@ -162,6 +162,65 @@ def write(rel: str, html: str) -> None:
     target.write_text(html, encoding="utf-8")
 
 
+# Erişilebilirlik menüsünün yazıları. key: ayarın adı (html'de a11y-<key> sınıfı olur).
+# choices: tek seçimli düğme grubu, action: tıklanınca bir şey yapan düğme.
+A11Y_TR = {
+    "btn": "Erişilebilirlik ayarları", "title": "Erişilebilirlik", "close": "Kapat",
+    "reset": "Hepsini sıfırla", "speaking": "Sesli okuma başladı", "stopped": "Sesli okuma durdu",
+    "no_voice": "Bu tarayıcı sesli okumayı desteklemiyor", "read_stop": "Okumayı durdur", "saved": "Ayar kaydedildi", "cleared": "Bütün ayarlar sıfırlandı",
+    "groups": [
+        {"title": "Görünüm", "items": [
+            {"key": "size", "label": "Yazı boyutu", "choices": [["", "Normal"], ["1", "Büyük"], ["2", "Daha büyük"], ["3", "En büyük"]]},
+            {"key": "theme", "label": "Tema", "choices": [["", "Koyu"], ["light", "Açık"], ["contrast", "Yüksek kontrast"]]},
+            {"key": "color", "label": "Renkler", "choices": [["", "Normal"], ["gray", "Gri tonlama"], ["low", "Az doygun"], ["high", "Canlı"]]},
+            {"key": "noimg", "label": "Görselleri gizle"},
+        ]},
+        {"title": "Okuma", "items": [
+            {"action": "read", "icon": "🔊", "label": "Sayfayı sesli oku", "hint": ""},
+            {"key": "dyslexic", "label": "Disleksi dostu yazı tipi", "hint": "OpenDyslexic"},
+            {"key": "spacing", "label": "Geniş satır ve harf aralığı"},
+            {"key": "align", "label": "Metni sola hizala, satırları kısalt"},
+            {"key": "links", "label": "Linkleri vurgula"},
+            {"key": "headings", "label": "Başlıkları vurgula"},
+            {"key": "guide", "label": "Okuma çizgisi", "hint": "Fareyi ya da parmağını takip eder"},
+            {"key": "mask", "label": "Okuma maskesi", "hint": "Sadece okuduğun satırlar açık kalır"},
+        ]},
+        {"title": "Gezinme", "items": [
+            {"key": "still", "label": "Hareketi durdur"},
+            {"key": "cursor", "label": "Büyük imleç"},
+            {"key": "focus", "label": "Klavye odağını belirginleştir"},
+        ]},
+    ],
+}
+A11Y_EN = {
+    "btn": "Accessibility settings", "title": "Accessibility", "close": "Close",
+    "reset": "Reset all", "speaking": "Reading aloud started", "stopped": "Reading aloud stopped",
+    "no_voice": "This browser does not support reading aloud", "read_stop": "Stop reading", "saved": "Setting saved", "cleared": "All settings reset",
+    "groups": [
+        {"title": "Appearance", "items": [
+            {"key": "size", "label": "Text size", "choices": [["", "Normal"], ["1", "Large"], ["2", "Larger"], ["3", "Largest"]]},
+            {"key": "theme", "label": "Theme", "choices": [["", "Dark"], ["light", "Light"], ["contrast", "High contrast"]]},
+            {"key": "color", "label": "Colours", "choices": [["", "Normal"], ["gray", "Greyscale"], ["low", "Muted"], ["high", "Vivid"]]},
+            {"key": "noimg", "label": "Hide images"},
+        ]},
+        {"title": "Reading", "items": [
+            {"action": "read", "icon": "🔊", "label": "Read the page aloud", "hint": ""},
+            {"key": "dyslexic", "label": "Dyslexia-friendly font", "hint": "OpenDyslexic"},
+            {"key": "spacing", "label": "Wider line and letter spacing"},
+            {"key": "align", "label": "Left-align text, shorter lines"},
+            {"key": "links", "label": "Highlight links"},
+            {"key": "headings", "label": "Highlight headings"},
+            {"key": "guide", "label": "Reading guide", "hint": "Follows your mouse or finger"},
+            {"key": "mask", "label": "Reading mask", "hint": "Only the lines you read stay visible"},
+        ]},
+        {"title": "Navigation", "items": [
+            {"key": "still", "label": "Stop motion"},
+            {"key": "cursor", "label": "Large cursor"},
+            {"key": "focus", "label": "Stronger keyboard focus"},
+        ]},
+    ],
+}
+
 # Arayüz yazıları. Türkçe kökte, İngilizce /en/ altında üretilir.
 LANGS = {
     "tr": {
@@ -185,11 +244,7 @@ LANGS = {
             "blog_intro": "Üniversite, teknoloji, hobiler ve seyahat üzerine yazılar.",
             "projects_intro": "Kurduğum ve üzerinde çalıştığım işler.",
             "now": "Devam ediyor",
-            "a11y_btn": "Erişilebilirlik ayarları", "a11y_title": "Erişilebilirlik",
-            "a11y_size": "Yazı boyutu", "a11y_size_opts": ["Normal", "Büyük", "Çok büyük"],
-            "a11y_contrast": "Yüksek kontrast", "a11y_still": "Hareketi durdur",
-            "a11y_links": "Linkleri vurgula", "a11y_spacing": "Geniş satır ve harf aralığı",
-            "a11y_reset": "Sıfırla", "a11y_close": "Kapat",
+            "a11y": A11Y_TR,
         },
     },
     "en": {
@@ -214,11 +269,7 @@ LANGS = {
             "blog_intro": "Posts about university, technology, hobbies and travel.",
             "projects_intro": "Things I have founded and worked on.",
             "now": "Ongoing",
-            "a11y_btn": "Accessibility settings", "a11y_title": "Accessibility",
-            "a11y_size": "Text size", "a11y_size_opts": ["Normal", "Large", "Extra large"],
-            "a11y_contrast": "High contrast", "a11y_still": "Stop motion",
-            "a11y_links": "Highlight links", "a11y_spacing": "Wider line and letter spacing",
-            "a11y_reset": "Reset", "a11y_close": "Close",
+            "a11y": A11Y_EN,
         },
     },
 }
