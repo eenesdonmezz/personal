@@ -38,6 +38,12 @@
     });
     guide.hidden = !state.guide;
     mask.hidden = !state.mask;
+    // menü düğmesinde kaç ayarın açık olduğu (ekran okuyucu da duysun)
+    var n = Object.keys(state).length;
+    var count = btn.querySelector(".a11y-count");
+    var label = btn.querySelector(".a11y-btn-label");
+    if (count) { count.textContent = n; count.hidden = !n; }
+    if (label) label.textContent = btn.dataset.label + (n ? " (" + n + " " + btn.dataset.active + ")" : "");
     // arka plan animasyonu, sayaç ve renkler yeni ayarı duysun
     document.dispatchEvent(new CustomEvent("erisim"));
   }

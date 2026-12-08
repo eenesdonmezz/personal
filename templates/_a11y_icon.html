@@ -1,0 +1,22 @@
+{# Erişilebilirlik menüsünün ikonları: hepsi aynı çizgi stilinde (24x24, 2px kontur). #}
+{% macro icon(name) -%}
+<svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+{%- if name == "read" -%}<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>
+{%- elif name == "noimg" -%}<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M20.5 15.5l-4.5-4.5-5.5 5.5"/><path d="M3 3l18 18"/>
+{%- elif name == "dyslexic" -%}<path d="M3.5 18l4.5-12 4.5 12M5.2 14h5.6"/><circle cx="17" cy="15" r="2.8"/><path d="M19.8 11.5V18"/>
+{%- elif name == "spacing" -%}<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 4v16M2.8 6l1.7-2 1.7 2M2.8 18l1.7 2 1.7-2"/>
+{%- elif name == "align" -%}<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>
+{%- elif name == "links" -%}<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>
+{%- elif name == "headings" -%}<path d="M5 5v14M15 5v14M5 12h10"/><path d="M18.5 10.5l2-1.5V19"/>
+{%- elif name == "guide" -%}<path d="M4 7h16M4 17h16" opacity=".45"/><path d="M2 12h20"/>
+{%- elif name == "mask" -%}<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.5h18"/><path d="M6 6.5h12M6 17.5h12" opacity=".45"/>
+{%- elif name == "still" -%}<circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/>
+{%- elif name == "cursor" -%}<path d="M6 3.5l12 6.5-5.2 1.6L10.6 17z"/><path d="M13 12l5 5"/>
+{%- elif name == "focus" -%}<rect x="3.5" y="3.5" width="17" height="17" rx="3" stroke-dasharray="3 2.6"/><rect x="8" y="8" width="8" height="8" rx="1.5"/>
+{%- elif name == "reset" -%}<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>
+{%- elif name == "close" -%}<path d="M6 6l12 12M18 6L6 18"/>
+{%- elif name == "check" -%}<path d="M6 12.5l4 4 8-9"/>
+{%- elif name == "person" -%}<circle cx="12" cy="4" r="2" fill="currentColor" stroke="none"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0l-3.5 6.5M12 15l3.5 6.5"/>
+{%- endif -%}
+</svg>
+{%- endmacro %}

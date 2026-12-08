@@ -1,4 +1,5 @@
 <!doctype html>
+
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -40,9 +41,9 @@
   <link rel="alternate" type="application/rss+xml" title="Enes Dönmez · Posts" href="../../en/feed.xml">
   <link rel="preload" href="../../static/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../static/fonts/bricolage-grotesque-latin-500-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../static/style.css?v=6a669d23">
-  <script src="../../static/bg.js?v=6a669d23" defer></script>
-  <script src="../../static/erisim.js?v=6a669d23" defer></script>
+  <link rel="stylesheet" href="../../static/style.css?v=a4b06301">
+  <script src="../../static/bg.js?v=a4b06301" defer></script>
+  <script src="../../static/erisim.js?v=a4b06301" defer></script>
 </head>
 <body class="">
   <canvas class="bg-field" aria-hidden="true"></canvas>
@@ -54,22 +55,26 @@
         <a href="../../en/about/">About</a><a href="../../en/projects/">Projects</a><a href="../../en/blog/">Posts</a><a href="../../en/contact/" aria-current="page">Contact</a>
       </nav>
       <div class="a11y">
-        <button type="button" class="a11y-btn" aria-expanded="false" aria-controls="a11y-panel" title="Accessibility settings">
+        <button type="button" class="a11y-btn" aria-expanded="false" aria-controls="a11y-panel" title="Accessibility settings" data-label="Accessibility settings" data-active="active">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="4" r="2" fill="currentColor"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0l-3.5 6.5M12 15l3.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="sr-only">Accessibility settings</span>
+          <span class="sr-only a11y-btn-label">Accessibility settings</span>
+          <span class="a11y-count" aria-hidden="true" hidden></span>
         </button>
-        <div class="a11y-panel" id="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-title" hidden
+        <div class="a11y-panel" id="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-title" aria-describedby="a11y-note" hidden
              data-lang="en-GB" data-msg-speaking="Reading aloud started" data-msg-stopped="Reading aloud stopped"
              data-msg-no-voice="This browser does not support reading aloud" data-msg-saved="Setting saved" data-msg-cleared="All settings reset" data-msg-read-stop="Stop reading">
           <div class="a11y-headrow">
-            <p class="a11y-title" id="a11y-title">Accessibility</p>
-            <button type="button" class="a11y-close" aria-label="Close"><span aria-hidden="true">✕</span></button>
+            <span class="a11y-badge" aria-hidden="true"><svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4" r="2" fill="currentColor" stroke="none"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0l-3.5 6.5M12 15l3.5 6.5"/></svg></span>
+            <div class="a11y-heading">
+              <p class="a11y-title" id="a11y-title">Accessibility</p>
+              <p class="a11y-note" id="a11y-note">Your settings are saved on this device.</p>
+            </div>
+            <button type="button" class="a11y-close" aria-label="Close"><svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           </div>
           <div class="a11y-scroll">
             
             <section class="a11y-group" aria-labelledby="a11y-g1">
               <p class="a11y-gtitle" id="a11y-g1">Appearance</p>
-              
               
               <fieldset class="a11y-choice">
                 <legend>Text size</legend>
@@ -78,16 +83,12 @@
                 </div>
               </fieldset>
               
-              
-              
               <fieldset class="a11y-choice">
                 <legend>Theme</legend>
                 <div class="a11y-seg">
                 <button type="button" data-set="theme" data-val="" aria-pressed="false">Dark</button><button type="button" data-set="theme" data-val="light" aria-pressed="false">Light</button><button type="button" data-set="theme" data-val="contrast" aria-pressed="false">High contrast</button>
                 </div>
               </fieldset>
-              
-              
               
               <fieldset class="a11y-choice">
                 <legend>Colours</legend>
@@ -98,8 +99,15 @@
               
               
               
-              <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="noimg"><span class="a11y-track" aria-hidden="true"></span><span class="a11y-label">Hide images</span></button>
-              
+              <div class="a11y-tiles">
+                
+                <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="noimg">
+                  <svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M20.5 15.5l-4.5-4.5-5.5 5.5"/><path d="M3 3l18 18"/></svg>
+                  <span class="a11y-label">Hide images</span>
+                  <span class="a11y-check" aria-hidden="true"><svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span>
+                </button>
+                
+              </div>
               
             </section>
             
@@ -107,36 +115,54 @@
               <p class="a11y-gtitle" id="a11y-g2">Reading</p>
               
               
-              <button type="button" class="a11y-action" data-action="read"><span class="a11y-ico" aria-hidden="true">🔊</span><span class="a11y-label" data-default="Read the page aloud">Read the page aloud</span></button>
+              <button type="button" class="a11y-action" data-action="read" aria-pressed="false"><svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span class="a11y-label" data-default="Read the page aloud">Read the page aloud</span></button>
               
               
-              
-              <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="dyslexic"><span class="a11y-track" aria-hidden="true"></span><span class="a11y-label">Dyslexia-friendly font<small>OpenDyslexic</small></span></button>
-              
-              
-              
-              <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="spacing"><span class="a11y-track" aria-hidden="true"></span><span class="a11y-label">Wider line and letter spacing</span></button>
-              
-              
-              
-              <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="align"><span class="a11y-track" aria-hidden="true"></span><span class="a11y-label">Left-align text, shorter lines</span></button>
-              
-              
-              
-              <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="links"><span class="a11y-track" aria-hidden="true"></span><span class="a11y-label">Highlight links</span></button>
-              
-              
-              
-              <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="headings"><span class="a11y-track" aria-hidden="true"></span><span class="a11y-label">Highlight headings</span></button>
-              
-              
-              
-              <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="guide"><span class="a11y-track" aria-hidden="true"></span><span class="a11y-label">Reading guide<small>Follows your mouse or finger</small></span></button>
-              
-              
-              
-              <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="mask"><span class="a11y-track" aria-hidden="true"></span><span class="a11y-label">Reading mask<small>Only the lines you read stay visible</small></span></button>
-              
+              <div class="a11y-tiles">
+                
+                <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="dyslexic">
+                  <svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 18l4.5-12 4.5 12M5.2 14h5.6"/><circle cx="17" cy="15" r="2.8"/><path d="M19.8 11.5V18"/></svg>
+                  <span class="a11y-label">Dyslexia-friendly font<small>OpenDyslexic</small></span>
+                  <span class="a11y-check" aria-hidden="true"><svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span>
+                </button>
+                
+                <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="spacing">
+                  <svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 4v16M2.8 6l1.7-2 1.7 2M2.8 18l1.7 2 1.7-2"/></svg>
+                  <span class="a11y-label">Wider line and letter spacing</span>
+                  <span class="a11y-check" aria-hidden="true"><svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span>
+                </button>
+                
+                <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="align">
+                  <svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg>
+                  <span class="a11y-label">Left-align text, shorter lines</span>
+                  <span class="a11y-check" aria-hidden="true"><svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span>
+                </button>
+                
+                <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="links">
+                  <svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+                  <span class="a11y-label">Highlight links</span>
+                  <span class="a11y-check" aria-hidden="true"><svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span>
+                </button>
+                
+                <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="headings">
+                  <svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5v14M15 5v14M5 12h10"/><path d="M18.5 10.5l2-1.5V19"/></svg>
+                  <span class="a11y-label">Highlight headings</span>
+                  <span class="a11y-check" aria-hidden="true"><svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span>
+                </button>
+                
+                <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="guide">
+                  <svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 17h16" opacity=".45"/><path d="M2 12h20"/></svg>
+                  <span class="a11y-label">Reading guide<small>Follows your mouse or finger</small></span>
+                  <span class="a11y-check" aria-hidden="true"><svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span>
+                </button>
+                
+                <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="mask">
+                  <svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.5h18"/><path d="M6 6.5h12M6 17.5h12" opacity=".45"/></svg>
+                  <span class="a11y-label">Reading mask<small>Only the lines you read stay visible</small></span>
+                  <span class="a11y-check" aria-hidden="true"><svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span>
+                </button>
+                
+              </div>
               
             </section>
             
@@ -144,22 +170,34 @@
               <p class="a11y-gtitle" id="a11y-g3">Navigation</p>
               
               
-              <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="still"><span class="a11y-track" aria-hidden="true"></span><span class="a11y-label">Stop motion</span></button>
               
-              
-              
-              <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="cursor"><span class="a11y-track" aria-hidden="true"></span><span class="a11y-label">Large cursor</span></button>
-              
-              
-              
-              <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="focus"><span class="a11y-track" aria-hidden="true"></span><span class="a11y-label">Stronger keyboard focus</span></button>
-              
+              <div class="a11y-tiles">
+                
+                <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="still">
+                  <svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/></svg>
+                  <span class="a11y-label">Stop motion</span>
+                  <span class="a11y-check" aria-hidden="true"><svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span>
+                </button>
+                
+                <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="cursor">
+                  <svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5l12 6.5-5.2 1.6L10.6 17z"/><path d="M13 12l5 5"/></svg>
+                  <span class="a11y-label">Large cursor</span>
+                  <span class="a11y-check" aria-hidden="true"><svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span>
+                </button>
+                
+                <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="focus">
+                  <svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="3" stroke-dasharray="3 2.6"/><rect x="8" y="8" width="8" height="8" rx="1.5"/></svg>
+                  <span class="a11y-label">Stronger keyboard focus</span>
+                  <span class="a11y-check" aria-hidden="true"><svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span>
+                </button>
+                
+              </div>
               
             </section>
             
           </div>
           <div class="a11y-foot">
-            <button type="button" class="a11y-reset">Reset all</button>
+            <button type="button" class="a11y-reset"><svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg><span>Reset all</span></button>
             <a class="a11y-more" href="../../en/accessibility/">Accessibility features</a>
             <p class="a11y-status" role="status" aria-live="polite"></p>
           </div>
@@ -238,7 +276,7 @@ the fastest way. My other accounts are below.</p></div>
     <div class="footer-inner">
       <p class="footer-cta">For collaborations and opportunities:<br>
         <a href="mailto:ed.donmez3466@gmail.com">ed.donmez3466@gmail.com</a></p>
-      <p class="footer-a11y"><span aria-hidden="true">♿</span> This site was built with accessibility in mind: a typeface designed for legibility, high colour contrast and keyboard navigation. <a href="../../en/accessibility/">Accessibility features</a></p>
+      <p class="footer-a11y"><span class="footer-a11y-ico" aria-hidden="true"><svg class="a11y-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4" r="2" fill="currentColor" stroke="none"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0l-3.5 6.5M12 15l3.5 6.5"/></svg></span> This site was built with accessibility in mind: a typeface designed for legibility, high colour contrast and keyboard navigation. <a href="../../en/accessibility/">Accessibility features</a></p>
       <p class="footer-meta">© 2026 Enes Dönmez.</p>
     </div>
   </footer>
