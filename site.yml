@@ -12,8 +12,9 @@ description: "Enes Dönmez: İZÜ Sosyal Hizmet öğrencisi ve En2Studios kurucu
 base_url: "https://eenesdonmezz.github.io/personal"
 
 # Paylaşım önizlemesinde (WhatsApp, LinkedIn, X...) görünen görsel.
-# Boş bırakılırsa önizleme görselsiz olur (Enes'in isteği).
-og_image: ""
+# Boş bırakılırsa önizleme görselsiz olur. 1200x630 olmalı.
+og_image: "static/img/paylasim.jpg"
+og_image_alt: "Enes Dönmez, Londra'da Westminster Köprüsü ve Big Ben önünde"
 
 # CV dosyası. Gerçek CV'ni bu adla static/cv/ klasörüne koyunca
 # Hakkımda sayfasında indirme düğmesi kendiliğinden çıkar.
@@ -132,6 +133,7 @@ experience:
 # Burada olmayan her şey Türkçe ayarlardan aynen alınır.
 en:
   description: "Enes Dönmez: Social Work student at İZÜ and founder of En2Studios."
+  og_image_alt: "Enes Dönmez in London, in front of Westminster Bridge and Big Ben"
   lanes:
     - color: "blue"
       place: "University"

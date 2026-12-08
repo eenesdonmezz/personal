@@ -24,11 +24,13 @@
   <meta property="og:description" content="{{ page_desc }}">
   {% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
   {% if og_img and site.base_url %}<meta property="og:image" content="{{ site.base_url }}/{{ og_img }}">
-  <meta property="og:image:alt" content="{{ site.name }}">{% endif %}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ site.og_image_alt or site.name }}">{% endif %}
   {% if og_type == "article" and page.date %}<meta property="article:published_time" content="{{ page.date }}">
   {% for t in page.tags %}<meta property="article:tag" content="{{ t }}">
   {% endfor %}{% endif %}
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="{{ 'summary_large_image' if og_img and site.base_url else 'summary' }}">
   <meta name="twitter:title" content="{{ page_title }}">
   <meta name="twitter:description" content="{{ page_desc }}">
   {% block jsonld %}{% endblock %}
