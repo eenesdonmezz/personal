@@ -1,0 +1,29 @@
+{
+  "name": "Enes Dönmez",
+  "short_name": "Enes",
+  "description": "Enes Dönmez: İZÜ Sosyal Hizmet öğrencisi ve En2Studios kurucusu.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111a2c",
+  "theme_color": "#111a2c",
+  "icons": [
+    {
+      "src": "static/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "static/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "static/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

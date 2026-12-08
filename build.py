@@ -12,6 +12,7 @@ Kullanım:
 from __future__ import annotations
 
 import argparse
+import json
 import hashlib
 import functools
 import http.server
@@ -130,21 +131,107 @@ def make_webp(photo: Path) -> tuple[str, tuple[int, int] | None]:
     return "static/img/profil.webp", size
 
 
+def rss(config: dict, lang: str, home: str, posts: list) -> str:
+    """Yazılar için RSS 2.0 beslemesi (abone olmak isteyenler için)."""
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+    from xml.sax.saxutils import escape
+
+    def when(d: date) -> str:
+        return format_datetime(datetime(d.year, d.month, d.day, 9, tzinfo=timezone.utc))
+
+    title = config["name"] + (" · Yazılar" if lang == "tr" else " · Posts")
+    items = "".join(
+        f"<item><title>{escape(p.title)}</title>"
+        f"<link>{home.removesuffix(LANGS[lang]['prefix'])}{p.url}</link>"
+        f"<guid>{home.removesuffix(LANGS[lang]['prefix'])}{p.url}</guid>"
+        + (f"<pubDate>{when(p.date)}</pubDate>" if p.date else "")
+        + f"<description>{escape(p.meta.get('description', ''))}</description></item>"
+        for p in posts)
+    return ('<?xml version="1.0" encoding="UTF-8"?>'
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+            f"<title>{escape(title)}</title><link>{home}</link>"
+            f"<description>{escape(config.get('description', ''))}</description>"
+            f"<language>{lang}</language>"
+            f'<atom:link href="{home}feed.xml" rel="self" type="application/rss+xml"/>'
+            + items + "</channel></rss>")
+
+
 def write(rel: str, html: str) -> None:
     target = OUT / rel
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(html, encoding="utf-8")
 
 
+# Erişilebilirlik menüsünün yazıları. key: ayarın adı (html'de a11y-<key> sınıfı olur).
+# choices: tek seçimli düğme grubu, action: tıklanınca bir şey yapan düğme.
+A11Y_TR = {
+    "btn": "Erişilebilirlik ayarları", "title": "Erişilebilirlik", "close": "Kapat",
+    "reset": "Hepsini sıfırla", "speaking": "Sesli okuma başladı", "stopped": "Sesli okuma durdu",
+    "no_voice": "Bu tarayıcı sesli okumayı desteklemiyor", "read_stop": "Okumayı durdur", "saved": "Ayar kaydedildi", "cleared": "Bütün ayarlar sıfırlandı",
+    "groups": [
+        {"title": "Görünüm", "items": [
+            {"key": "size", "label": "Yazı boyutu", "choices": [["", "Normal"], ["1", "Büyük"], ["2", "Daha büyük"], ["3", "En büyük"]]},
+            {"key": "theme", "label": "Tema", "choices": [["", "Koyu"], ["light", "Açık"], ["contrast", "Yüksek kontrast"]]},
+            {"key": "color", "label": "Renkler", "choices": [["", "Normal"], ["gray", "Gri tonlama"], ["low", "Az doygun"], ["high", "Canlı"]]},
+            {"key": "noimg", "label": "Görselleri gizle"},
+        ]},
+        {"title": "Okuma", "items": [
+            {"action": "read", "icon": "🔊", "label": "Sayfayı sesli oku", "hint": ""},
+            {"key": "dyslexic", "label": "Disleksi dostu yazı tipi", "hint": "OpenDyslexic"},
+            {"key": "spacing", "label": "Geniş satır ve harf aralığı"},
+            {"key": "align", "label": "Metni sola hizala, satırları kısalt"},
+            {"key": "links", "label": "Linkleri vurgula"},
+            {"key": "headings", "label": "Başlıkları vurgula"},
+            {"key": "guide", "label": "Okuma çizgisi", "hint": "Fareyi ya da parmağını takip eder"},
+            {"key": "mask", "label": "Okuma maskesi", "hint": "Sadece okuduğun satırlar açık kalır"},
+        ]},
+        {"title": "Gezinme", "items": [
+            {"key": "still", "label": "Hareketi durdur"},
+            {"key": "cursor", "label": "Büyük imleç"},
+            {"key": "focus", "label": "Klavye odağını belirginleştir"},
+        ]},
+    ],
+}
+A11Y_EN = {
+    "btn": "Accessibility settings", "title": "Accessibility", "close": "Close",
+    "reset": "Reset all", "speaking": "Reading aloud started", "stopped": "Reading aloud stopped",
+    "no_voice": "This browser does not support reading aloud", "read_stop": "Stop reading", "saved": "Setting saved", "cleared": "All settings reset",
+    "groups": [
+        {"title": "Appearance", "items": [
+            {"key": "size", "label": "Text size", "choices": [["", "Normal"], ["1", "Large"], ["2", "Larger"], ["3", "Largest"]]},
+            {"key": "theme", "label": "Theme", "choices": [["", "Dark"], ["light", "Light"], ["contrast", "High contrast"]]},
+            {"key": "color", "label": "Colours", "choices": [["", "Normal"], ["gray", "Greyscale"], ["low", "Muted"], ["high", "Vivid"]]},
+            {"key": "noimg", "label": "Hide images"},
+        ]},
+        {"title": "Reading", "items": [
+            {"action": "read", "icon": "🔊", "label": "Read the page aloud", "hint": ""},
+            {"key": "dyslexic", "label": "Dyslexia-friendly font", "hint": "OpenDyslexic"},
+            {"key": "spacing", "label": "Wider line and letter spacing"},
+            {"key": "align", "label": "Left-align text, shorter lines"},
+            {"key": "links", "label": "Highlight links"},
+            {"key": "headings", "label": "Highlight headings"},
+            {"key": "guide", "label": "Reading guide", "hint": "Follows your mouse or finger"},
+            {"key": "mask", "label": "Reading mask", "hint": "Only the lines you read stay visible"},
+        ]},
+        {"title": "Navigation", "items": [
+            {"key": "still", "label": "Stop motion"},
+            {"key": "cursor", "label": "Large cursor"},
+            {"key": "focus", "label": "Stronger keyboard focus"},
+        ]},
+    ],
+}
+
 # Arayüz yazıları. Türkçe kökte, İngilizce /en/ altında üretilir.
 LANGS = {
     "tr": {
         "prefix": "", "content": CONTENT, "locale": "tr_TR",
         "about": "hakkimda", "contact": "iletisim", "blog": "blog", "tag": "etiket",
+        "a11y_page": "erisilebilirlik",
         "projects": "projeler",
         "months": TR_MONTHS,
         "t": {
-            "skip": "İçeriğe geç", "menu": "Ana menü",
+            "skip": "İçeriğe geç", "menu": "Ana menü", "a11y_more": "Erişilebilirlik özellikleri",
             "switch_label": "EN", "switch_title": "English",
             "footer_cta": "İş birliği ve başvurular için:",
             "a11y_note": "Bu site erişilebilirlik gözetilerek hazırlandı: okunabilirlik için tasarlanmış yazı tipi, yüksek renk kontrastı ve klavyeyle gezinme.",
@@ -159,16 +246,18 @@ LANGS = {
             "blog_intro": "Üniversite, teknoloji, hobiler ve seyahat üzerine yazılar.",
             "projects_intro": "Kurduğum ve üzerinde çalıştığım işler.",
             "now": "Devam ediyor",
+            "a11y": A11Y_TR,
         },
     },
     "en": {
         "prefix": "en/", "content": CONTENT / "en", "locale": "en_US",
         "about": "about", "contact": "contact", "blog": "blog", "tag": "tag",
+        "a11y_page": "accessibility",
         "projects": "projects",
         "months": ["January", "February", "March", "April", "May", "June", "July",
                    "August", "September", "October", "November", "December"],
         "t": {
-            "skip": "Skip to content", "menu": "Main menu",
+            "skip": "Skip to content", "menu": "Main menu", "a11y_more": "Accessibility features",
             "switch_label": "TR", "switch_title": "Türkçe",
             "footer_cta": "For collaborations and opportunities:",
             "a11y_note": "This site was built with accessibility in mind: a typeface designed for legibility, high colour contrast and keyboard navigation.",
@@ -183,6 +272,7 @@ LANGS = {
             "blog_intro": "Posts about university, technology, hobbies and travel.",
             "projects_intro": "Things I have founded and worked on.",
             "now": "Ongoing",
+            "a11y": A11Y_EN,
         },
     },
 }
@@ -198,7 +288,7 @@ def build() -> None:
     env.filters["slugify"] = slugify
     env.filters["umlaut"] = umlaut
     # Stil ve betik değişince adres de değişsin: tarayıcılar eski dosyayı kullanmasın
-    asset_v = hashlib.md5(b"".join((STATIC / f).read_bytes() for f in ("style.css", "bg.js", "sayac.js"))).hexdigest()[:8]
+    asset_v = hashlib.md5(b"".join((STATIC / f).read_bytes() for f in ("style.css", "bg.js", "sayac.js", "erisim.js"))).hexdigest()[:8]
     env.globals.update(year=date.today().year, asset_v=asset_v)
 
     # Klasörün kendisini değil içini temizle: Windows'ta açık bir sunucu
@@ -245,7 +335,7 @@ def build() -> None:
         if other not in loaded:
             return None
         O = LANGS[other]
-        if kind in ("about", "contact"):
+        if kind in ("about", "contact", "a11y_page"):
             return f"{O['prefix']}{O[kind]}/"
         if kind == "blog":
             return f"{O['prefix']}{O['blog']}/"
@@ -273,13 +363,19 @@ def build() -> None:
         def render(template: str, rel: str, alt: str | None = None, **ctx) -> None:
             depth = rel.count("/")
             ctx["root"] = "../" * depth  # göreli linkler: site her alt klasörde çalışır
+            if ctx.get("is_404") and base_url:
+                # 404 her adreste açılabilir (/blog/yanlis/ gibi): göreli linkler
+                # orada bozulur, o yüzden tam adres kullanılır
+                ctx["root"] = f"{base_url}/"
             path = rel.removesuffix("index.html")
             ctx.update(path=path, site=config, tx=t, lang=lang, prefix=prefix,
+                       a11y_url=f"{prefix}{L['a11y_page']}/",
                        locale=L["locale"], blog_dir=f"{prefix}{L['blog']}/",
                        projects_dir=f"{prefix}{L['projects']}/",
                        tag_dir=f"{prefix}{L['tag']}/", alt=alt,
                        alt_lang="en" if lang == "tr" else "tr")
-            ctx["canonical"] = f"{base_url}/{path}" if base_url else ""
+            ctx["canonical"] = f"{base_url}/{path}" if base_url and not ctx.get("is_404") else ""
+            ctx["feed"] = f"{prefix}feed.xml" if base_url else ""
             ctx["alt_url"] = f"{base_url}/{alt}" if base_url and alt is not None else ""
             write(rel, env.get_template(template).render(**ctx))
             sitemap.append((path, ctx.get("page").date if isinstance(ctx.get("page"), Page) else None))
@@ -296,12 +392,22 @@ def build() -> None:
         # Hakkımda'daki [[egitim]] satırı, site.yml'deki eğitim listesinden
         # çizilen zaman çizelgesiyle değişir
         timeline = env.get_template("_timeline.html").render(
-            items=config.get("education", []), tx=t)
+            items=config.get("education", []), tx=t, root="../" * 2 if lang == "en" else "../")
         about.html = about.html.replace("<p>[[egitim]]</p>", timeline)
+        # [[deneyim]] satırı da aynı şekilde site.yml'deki deneyim listesinden çizilir
+        experience = env.get_template("_timeline.html").render(
+            items=config.get("experience", []), tx=t, root="../" * 2 if lang == "en" else "../")
+        about.html = about.html.replace("<p>[[deneyim]]</p>", experience)
         render("about.html", f"{prefix}{L['about']}/index.html",
                alt=counterpart(lang, "about"), page=about)
         render("contact.html", f"{prefix}{L['contact']}/index.html",
                alt=counterpart(lang, "contact"), page=contact)
+
+        # Erişilebilirlik beyanı (footer'daki erişilebilirlik notundan bağlanır)
+        a11y_file = content / ("erisilebilirlik.md" if lang == "tr" else "accessibility.md")
+        if a11y_file.exists():
+            render("page.html", f"{prefix}{L['a11y_page']}/index.html",
+                   alt=counterpart(lang, "a11y_page"), page=read_page(a11y_file))
 
         render("list.html", f"{prefix}{L['blog']}/index.html", alt=counterpart(lang, "blog"),
                title=t["posts"], intro=t["blog_intro"],
@@ -330,10 +436,26 @@ def build() -> None:
                    alt=counterpart(lang, "project", proj.slug))
 
         if lang == "tr":
-            render("404.html", "404.html")
+            render("404.html", "404.html", is_404=True)
             sitemap.pop()  # 404 sayfası sitemap'e girmez
 
+        if base_url:
+            write(f"{prefix}feed.xml", rss(config, lang, f"{base_url}/{prefix}", posts))
+
         summary.append(f"{lang}: {len(posts)} yazı")
+
+    # Ana ekrana eklenince görünen ad ve simgeler
+    write("site.webmanifest", json.dumps({
+        "name": raw_config["name"], "short_name": raw_config.get("first_name", raw_config["name"]),
+        "description": raw_config.get("description", ""), "lang": "tr",
+        "start_url": "./", "scope": "./", "display": "standalone",
+        "background_color": "#111a2c", "theme_color": "#111a2c",
+        "icons": [
+            {"src": "static/icon-192.png", "sizes": "192x192", "type": "image/png"},
+            {"src": "static/icon-512.png", "sizes": "512x512", "type": "image/png"},
+            {"src": "static/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+        ],
+    }, ensure_ascii=False, indent=2))
 
     if base_url:
         write("sitemap.xml",

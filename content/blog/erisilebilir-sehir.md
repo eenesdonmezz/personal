@@ -40,7 +40,7 @@ doğru destek ve anlayış.
 
 ## Bir rampa, herkes için
 
-Kimileri için birkaç saniyelik bir yol olan bir rampa, kimileri için günün
+Kimileri için birkaç saniyede çıkılan tek bir basamak, kimileri için günün
 en büyük engeli olabiliyor. Yapılan her rampa, bırakılan her boş alan ve
 kaldırılan her engel sadece tekerlekli sandalye kullananların değil;
 yaşlıların, bebek arabası kullanan ailelerin ve hareket kısıtlılığı yaşayan

@@ -23,13 +23,7 @@ valuable of them.
 
 ## Experience
 
-**Founder, En2Studios.** At the studio I founded with friends, we build
-games, digital products for businesses and websites. Our first game is in
-development. [Project page](../projects/en2studios/)
-
-**Content creator, Wheelchair Vlog.** On Instagram and TikTok I make videos
-about daily life, travel and accessibility as a wheelchair user.
-[Project page](../projects/tekerlekli-sandalye-vlog/)
+[[deneyim]]
 
 ## Skills
 

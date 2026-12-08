@@ -1,7 +1,7 @@
 ---
 title: "Hi, I'm Enes"
 date: 2026-11-16
-description: "A short introduction: from Yozgat to Istanbul, to social work and to England."
+description: "A short introduction: my hometown Yozgat, growing up in Istanbul, social work, England and my goals."
 tags: [personal]
 ---
 
@@ -28,9 +28,10 @@ is the part that stayed with me the most.
 
 ## On social media
 
-I also have an account where I share content about disability:
-[@enesdnmz_8](https://www.instagram.com/enesdnmz_8/). If you're curious,
-come and say hi there too.
+I also have accounts where I share content about disability and
+accessibility: [@enesdnmz_8](https://www.instagram.com/enesdnmz_8/) on
+Instagram and [@enesdnmz8](https://www.tiktok.com/@enesdnmz8) on TikTok.
+If you're curious, come and say hi there too.
 
 ## My goal
 

@@ -105,7 +105,8 @@
 
   function start() {
     cancelAnimationFrame(raf);
-    running = !still.matches && !document.hidden;
+    readColors();
+    running = !still.matches && !root.classList.contains("a11y-still") && !document.hidden;
     if (running) raf = requestAnimationFrame(step);
     else draw(0);
   }
@@ -115,6 +116,7 @@
   window.addEventListener("pointerleave", function () { pointer.x = pointer.y = -9999; });
   document.addEventListener("visibilitychange", start);
   if (still.addEventListener) still.addEventListener("change", start);
+  document.addEventListener("erisim", start);  // erişilebilirlik menüsünden "Hareketi durdur"
 
   readColors();
   resize();

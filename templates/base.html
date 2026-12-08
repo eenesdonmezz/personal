@@ -2,6 +2,8 @@
 <html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
+  {# Erişilebilirlik ayarları sayfa çizilmeden uygulansın (yanıp sönme olmasın) #}
+  <script>try{var a=JSON.parse(localStorage.getItem("erisim")||"{}"),c=document.documentElement.classList;for(var k in a){if(a[k]===true)c.add("a11y-"+k);else if(a[k])c.add("a11y-"+k+"-"+a[k])}}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ site.name }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
@@ -9,11 +11,13 @@
   {%- set page_desc = self.description() %}
   {%- set og_img = site.og_image %}
   <meta name="author" content="{{ site.name }}">
+  {% if is_404 %}<meta name="robots" content="noindex">{% endif %}
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#111a2c">
   {% if canonical %}<link rel="canonical" href="{{ canonical }}">
   <link rel="alternate" hreflang="{{ lang }}" href="{{ canonical }}">{% endif %}
-  {% if alt_url %}<link rel="alternate" hreflang="{{ alt_lang }}" href="{{ alt_url }}">{% endif %}
+  {% if alt_url %}<link rel="alternate" hreflang="{{ alt_lang }}" href="{{ alt_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ canonical if lang == 'tr' else alt_url }}">{% endif %}
 
   {# Paylaşım önizlemeleri (Open Graph + X/Twitter) #}
   <meta property="og:site_name" content="{{ site.name }}">
@@ -23,16 +27,22 @@
   <meta property="og:description" content="{{ page_desc }}">
   {% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
   {% if og_img and site.base_url %}<meta property="og:image" content="{{ site.base_url }}/{{ og_img }}">
-  <meta property="og:image:alt" content="{{ site.name }}">{% endif %}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ site.og_image_alt or site.name }}">{% endif %}
   {% if og_type == "article" and page.date %}<meta property="article:published_time" content="{{ page.date }}">
   {% for t in page.tags %}<meta property="article:tag" content="{{ t }}">
   {% endfor %}{% endif %}
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="{{ 'summary_large_image' if og_img and site.base_url else 'summary' }}">
   <meta name="twitter:title" content="{{ page_title }}">
   <meta name="twitter:description" content="{{ page_desc }}">
   {% block jsonld %}{% endblock %}
 
   <link rel="icon" href="{{ root }}static/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{{ root }}static/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ root }}static/apple-touch-icon.png">
+  <link rel="manifest" href="{{ root }}site.webmanifest">
+  {% if feed %}<link rel="alternate" type="application/rss+xml" title="{{ site.name }} · {{ tx.posts }}" href="{{ root }}{{ feed }}">{% endif %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   {# Yazı tipleri sayfanın çizilmesini bekletmesin: önce sistem fontu, sonra bunlar #}
@@ -41,6 +51,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="{{ root }}static/style.css?v={{ asset_v }}">
   <script src="{{ root }}static/bg.js?v={{ asset_v }}" defer></script>
+  <script src="{{ root }}static/erisim.js?v={{ asset_v }}" defer></script>
 </head>
 <body class="{% block body_class %}{% endblock %}">
   <canvas class="bg-field" aria-hidden="true"></canvas>
@@ -51,6 +62,46 @@
       <nav aria-label="{{ tx.menu }}">
         {% for item in site.nav %}<a href="{{ root }}{{ item.href }}"{% if path and path.startswith(item.href) %} aria-current="page"{% endif %}>{{ item.text }}</a>{% endfor %}
       </nav>
+      <div class="a11y">
+        <button type="button" class="a11y-btn" aria-expanded="false" aria-controls="a11y-panel" title="{{ tx.a11y.btn }}">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="4" r="2" fill="currentColor"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0l-3.5 6.5M12 15l3.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="sr-only">{{ tx.a11y.btn }}</span>
+        </button>
+        <div class="a11y-panel" id="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-title" hidden
+             data-lang="{{ 'tr-TR' if lang == 'tr' else 'en-GB' }}" data-msg-speaking="{{ tx.a11y.speaking }}" data-msg-stopped="{{ tx.a11y.stopped }}"
+             data-msg-no-voice="{{ tx.a11y.no_voice }}" data-msg-saved="{{ tx.a11y.saved }}" data-msg-cleared="{{ tx.a11y.cleared }}" data-msg-read-stop="{{ tx.a11y.read_stop }}">
+          <div class="a11y-headrow">
+            <p class="a11y-title" id="a11y-title">{{ tx.a11y.title }}</p>
+            <button type="button" class="a11y-close" aria-label="{{ tx.a11y.close }}"><span aria-hidden="true">✕</span></button>
+          </div>
+          <div class="a11y-scroll">
+            {% for group in tx.a11y.groups %}
+            <section class="a11y-group" aria-labelledby="a11y-g{{ loop.index }}">
+              <p class="a11y-gtitle" id="a11y-g{{ loop.index }}">{{ group.title }}</p>
+              {% for item in group['items'] %}
+              {% if item.choices %}
+              <fieldset class="a11y-choice">
+                <legend>{{ item.label }}</legend>
+                <div class="a11y-seg">
+                {% for val, text in item.choices %}<button type="button" data-set="{{ item.key }}" data-val="{{ val }}" aria-pressed="false">{{ text }}</button>{% endfor %}
+                </div>
+              </fieldset>
+              {% elif item.action %}
+              <button type="button" class="a11y-action" data-action="{{ item.action }}"><span class="a11y-ico" aria-hidden="true">{{ item.icon }}</span><span class="a11y-label" data-default="{{ item.label }}">{{ item.label }}</span></button>
+              {% else %}
+              <button type="button" class="a11y-toggle" role="switch" aria-checked="false" data-key="{{ item.key }}"><span class="a11y-track" aria-hidden="true"></span><span class="a11y-label">{{ item.label }}{% if item.hint %}<small>{{ item.hint }}</small>{% endif %}</span></button>
+              {% endif %}
+              {% endfor %}
+            </section>
+            {% endfor %}
+          </div>
+          <div class="a11y-foot">
+            <button type="button" class="a11y-reset">{{ tx.a11y.reset }}</button>
+            <a class="a11y-more" href="{{ root }}{{ a11y_url }}">{{ tx.a11y_more }}</a>
+            <p class="a11y-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
       {% if alt is not none %}<a class="lang-switch" href="{{ root }}{{ alt }}" hreflang="{{ alt_lang }}" lang="{{ alt_lang }}" title="{{ tx.switch_title }}" data-lang="{{ alt_lang }}">{{ tx.switch_label }}</a>{% endif %}
     </div>
   </header>
@@ -61,7 +112,7 @@
     <div class="footer-inner">
       <p class="footer-cta">{{ tx.footer_cta }}<br>
         <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-      <p class="footer-a11y"><span aria-hidden="true">♿</span> {{ tx.a11y_note }}</p>
+      <p class="footer-a11y"><span aria-hidden="true">♿</span> {{ tx.a11y_note }} <a href="{{ root }}{{ a11y_url }}">{{ tx.a11y_more }}</a></p>
       <p class="footer-meta">© {{ year }} {{ site.name }}.</p>
     </div>
   </footer>

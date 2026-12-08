@@ -12,8 +12,9 @@ description: "Enes Dönmez: İZÜ Sosyal Hizmet öğrencisi ve En2Studios kurucu
 base_url: "https://eenesdonmezz.github.io/personal"
 
 # Paylaşım önizlemesinde (WhatsApp, LinkedIn, X...) görünen görsel.
-# Boş bırakılırsa önizleme görselsiz olur (Enes'in isteği).
-og_image: ""
+# Boş bırakılırsa önizleme görselsiz olur. 1200x630 olmalı.
+og_image: "static/img/paylasim.jpg"
+og_image_alt: "Enes Dönmez, Londra'da Westminster Köprüsü ve Big Ben önünde"
 
 # CV dosyası. Gerçek CV'ni bu adla static/cv/ klasörüne koyunca
 # Hakkımda sayfasında indirme düğmesi kendiliğinden çıkar.
@@ -84,16 +85,55 @@ videos:
 # Hakkımda sayfasındaki eğitim zaman çizelgesi (yeniden eskiye).
 # years boşsa yazılmaz; current: true olan satır "devam ediyor" diye işaretlenir.
 education:
-  - { title: "Sosyal Hizmet, Lisans", place: "İstanbul Sabahattin Zaim Üniversitesi", years: "2024 – devam ediyor", detail: "2. sınıf", current: true }
-  - { title: "Seçmeli İngilizce Dersi", place: "İstanbul Sabahattin Zaim Üniversitesi", years: "", detail: "A1 seviyesi, başarıyla tamamlandı" }
-  - { title: "İngilizce Dil Eğitimi", place: "EC English, İngiltere", years: "", detail: "Bir aydan uzun süren yoğun dil programı · A2 sertifikası" }
-  - { title: "Ortaokul ve Lise", place: "Biltek Koleji", years: "" }
-  - { title: "İlkokul", place: "Devran Koleji", years: "" }
+  - title: "Sosyal Hizmet, Lisans"
+    place: "İstanbul Sabahattin Zaim Üniversitesi"
+    years: "2024 – devam ediyor"
+    detail: "2. sınıf"
+    current: true
+    more: |
+      Bu bölümü seçmemdeki en büyük etken kendimin de engelli olması. Mezun olunca engelli bireylerin bağımsız yaşamına katkı sağlayan bir sosyal hizmet uzmanı olmak istiyorum.
+  - title: "Seçmeli İngilizce Dersi"
+    place: "İstanbul Sabahattin Zaim Üniversitesi"
+    detail: "A1 seviyesi, başarıyla tamamlandı"
+    more: |
+      Üniversitede seçmeli İngilizce dersini A1 seviyesinde başarıyla tamamladım. Bu ders, dil öğrenmeye devam etmem için ilk adım oldu.
+  - title: "İngilizce Dil Eğitimi"
+    place: "EC English, İngiltere"
+    detail: "Bir aydan uzun süren yoğun dil programı · A2 sertifikası"
+    more: |
+      Bir aydan biraz uzun süren yoğun bir dil programına katıldım ve A2 sertifikası aldım. Bu sürede tekerlekli sandalyeyle trene ve otobüse binip erişilebilir bir şehirde yaşamanın günlük hayatı ne kadar kolaylaştırdığını gördüm. Bu deneyimi anlattığım videolar 1 milyondan fazla izlendi.
+    link: { text: "Blog yazısı: Tekerlekli sandalyeyle İngiltere", href: "blog/erisilebilir-sehir/" }
+  - title: "Ortaokul ve Lise"
+    place: "Biltek Koleji"
+    more: |
+      Ortaokul ve lise eğitimimi burada tamamladım.
+  - title: "İlkokul"
+    place: "Devran Koleji"
+    more: |
+      İlkokulu burada okudum.
+
+# Hakkımda sayfasındaki deneyim listesi (eğitimle aynı görünüm, tıklanınca açılır).
+experience:
+  - title: "En2Studios"
+    place: "Kurucu"
+    detail: "Oyun ve dijital ürün stüdyosu"
+    current: true
+    more: |
+      Arkadaşlarımla kurduğum oyun ve dijital ürün stüdyosu.
+    link: { text: "Proje sayfası", href: "projeler/en2studios/" }
+  - title: "Tekerlekli Sandalye Vlog"
+    place: "İçerik üreticisi · TikTok ve Instagram"
+    detail: "Toplam 1,2 milyondan fazla izlenme"
+    current: true
+    more: |
+      TikTok ve Instagram'da tekerlekli sandalye kullanıcısı olarak günlük hayatı, seyahati ve erişilebilirliği anlatıyorum. En çok izlenen videom İngiltere'deki ilk tren deneyimim (633 bin). İstanbul'da da erişilebilirlik ve farkındalık üzerine videolar çekiyorum.
+    link: { text: "Proje sayfası", href: "projeler/tekerlekli-sandalye-vlog/" }
 
 # İngilizce sayfalarda (/en/) yukarıdakilerin yerine geçen alanlar.
 # Burada olmayan her şey Türkçe ayarlardan aynen alınır.
 en:
   description: "Enes Dönmez: Social Work student at İZÜ and founder of En2Studios."
+  og_image_alt: "Enes Dönmez in London, in front of Westminster Bridge and Big Ben"
   lanes:
     - color: "blue"
       place: "University"
@@ -137,11 +177,47 @@ en:
       links:
         - { platform: "TikTok", href: "https://www.tiktok.com/@enesdnmz8/video/7645294520191503634" }
   education:
-    - { title: "Social Work, BA", place: "Istanbul Sabahattin Zaim University", years: "2024 – present", detail: "2nd year", current: true }
-    - { title: "Elective English Course", place: "Istanbul Sabahattin Zaim University", years: "", detail: "A1 level, successfully completed" }
-    - { title: "English Language Course", place: "EC English, England", years: "", detail: "Intensive language programme of just over a month · A2 certificate" }
-    - { title: "Middle School and High School", place: "Biltek College", years: "" }
-    - { title: "Primary School", place: "Devran College", years: "" }
+    - title: "Social Work, BA"
+      place: "Istanbul Sabahattin Zaim University"
+      years: "2024 – present"
+      detail: "2nd year"
+      current: true
+      more: |
+        The biggest reason I chose this field is that I am disabled myself. After graduating I want to become a social worker who helps disabled people live independently.
+    - title: "Elective English Course"
+      place: "Istanbul Sabahattin Zaim University"
+      detail: "A1 level, successfully completed"
+      more: |
+        I successfully completed the elective English course at university at A1 level. It was my first step towards continuing to learn the language.
+    - title: "English Language Course"
+      place: "EC English, England"
+      detail: "Intensive language programme of just over a month · A2 certificate"
+      more: |
+        I took part in an intensive language programme of just over a month and earned an A2 certificate. During that time I rode trains and buses in my wheelchair and saw how much easier daily life is in an accessible city. The videos I made about it have been watched more than a million times.
+      link: { text: "Blog post: England by wheelchair", href: "en/blog/erisilebilir-sehir/" }
+    - title: "Middle School and High School"
+      place: "Biltek College"
+      more: |
+        I completed middle school and high school here.
+    - title: "Primary School"
+      place: "Devran College"
+      more: |
+        I went to primary school here.
+  experience:
+    - title: "En2Studios"
+      place: "Founder"
+      detail: "Game and digital product studio"
+      current: true
+      more: |
+        A game and digital product studio I founded with friends.
+      link: { text: "Project page", href: "en/projects/en2studios/" }
+    - title: "Wheelchair Vlog"
+      place: "Content creator · TikTok and Instagram"
+      detail: "More than 1.2 million views in total"
+      current: true
+      more: |
+        On TikTok and Instagram I share daily life, travel and accessibility as a wheelchair user. My most watched video is my first train journey in England (633K views). I also make videos about accessibility and awareness in Istanbul.
+      link: { text: "Project page", href: "en/projects/tekerlekli-sandalye-vlog/" }
   contact:
     - { name: "Email",      handle: "ed.donmez3466@gmail.com", href: "mailto:ed.donmez3466@gmail.com" }
     - { name: "GitHub",     handle: "eenesdonmezz",            href: "https://github.com/eenesdonmezz" }

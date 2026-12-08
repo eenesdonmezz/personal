@@ -40,8 +40,8 @@ support and understanding.
 
 ## One ramp, for everyone
 
-A ramp that takes some people a few seconds can be the biggest obstacle of
-the day for others. Every ramp built, every space kept clear and every
+A single step that some people climb in a few seconds can be the biggest
+obstacle of the day for others. Every ramp built, every space kept clear and every
 barrier removed makes life easier not only for wheelchair users, but also
 for older people, families with pushchairs and anyone with limited
 mobility.
