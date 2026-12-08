@@ -130,6 +130,32 @@ def make_webp(photo: Path) -> tuple[str, tuple[int, int] | None]:
     return "static/img/profil.webp", size
 
 
+def rss(config: dict, lang: str, home: str, posts: list) -> str:
+    """Yazılar için RSS 2.0 beslemesi (abone olmak isteyenler için)."""
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+    from xml.sax.saxutils import escape
+
+    def when(d: date) -> str:
+        return format_datetime(datetime(d.year, d.month, d.day, 9, tzinfo=timezone.utc))
+
+    title = config["name"] + (" · Yazılar" if lang == "tr" else " · Posts")
+    items = "".join(
+        f"<item><title>{escape(p.title)}</title>"
+        f"<link>{home.removesuffix(LANGS[lang]['prefix'])}{p.url}</link>"
+        f"<guid>{home.removesuffix(LANGS[lang]['prefix'])}{p.url}</guid>"
+        + (f"<pubDate>{when(p.date)}</pubDate>" if p.date else "")
+        + f"<description>{escape(p.meta.get('description', ''))}</description></item>"
+        for p in posts)
+    return ('<?xml version="1.0" encoding="UTF-8"?>'
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+            f"<title>{escape(title)}</title><link>{home}</link>"
+            f"<description>{escape(config.get('description', ''))}</description>"
+            f"<language>{lang}</language>"
+            f'<atom:link href="{home}feed.xml" rel="self" type="application/rss+xml"/>'
+            + items + "</channel></rss>")
+
+
 def write(rel: str, html: str) -> None:
     target = OUT / rel
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -273,13 +299,18 @@ def build() -> None:
         def render(template: str, rel: str, alt: str | None = None, **ctx) -> None:
             depth = rel.count("/")
             ctx["root"] = "../" * depth  # göreli linkler: site her alt klasörde çalışır
+            if ctx.get("is_404") and base_url:
+                # 404 her adreste açılabilir (/blog/yanlis/ gibi): göreli linkler
+                # orada bozulur, o yüzden tam adres kullanılır
+                ctx["root"] = f"{base_url}/"
             path = rel.removesuffix("index.html")
             ctx.update(path=path, site=config, tx=t, lang=lang, prefix=prefix,
                        locale=L["locale"], blog_dir=f"{prefix}{L['blog']}/",
                        projects_dir=f"{prefix}{L['projects']}/",
                        tag_dir=f"{prefix}{L['tag']}/", alt=alt,
                        alt_lang="en" if lang == "tr" else "tr")
-            ctx["canonical"] = f"{base_url}/{path}" if base_url else ""
+            ctx["canonical"] = f"{base_url}/{path}" if base_url and not ctx.get("is_404") else ""
+            ctx["feed"] = f"{prefix}feed.xml" if base_url else ""
             ctx["alt_url"] = f"{base_url}/{alt}" if base_url and alt is not None else ""
             write(rel, env.get_template(template).render(**ctx))
             sitemap.append((path, ctx.get("page").date if isinstance(ctx.get("page"), Page) else None))
@@ -330,8 +361,11 @@ def build() -> None:
                    alt=counterpart(lang, "project", proj.slug))
 
         if lang == "tr":
-            render("404.html", "404.html")
+            render("404.html", "404.html", is_404=True)
             sitemap.pop()  # 404 sayfası sitemap'e girmez
+
+        if base_url:
+            write(f"{prefix}feed.xml", rss(config, lang, f"{base_url}/{prefix}", posts))
 
         summary.append(f"{lang}: {len(posts)} yazı")
 

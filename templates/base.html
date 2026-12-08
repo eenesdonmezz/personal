@@ -9,6 +9,7 @@
   {%- set page_desc = self.description() %}
   {%- set og_img = site.og_image %}
   <meta name="author" content="{{ site.name }}">
+  {% if is_404 %}<meta name="robots" content="noindex">{% endif %}
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#111a2c">
   {% if canonical %}<link rel="canonical" href="{{ canonical }}">
@@ -33,6 +34,9 @@
   {% block jsonld %}{% endblock %}
 
   <link rel="icon" href="{{ root }}static/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{{ root }}static/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ root }}static/apple-touch-icon.png">
+  {% if feed %}<link rel="alternate" type="application/rss+xml" title="{{ site.name }} · {{ tx.posts }}" href="{{ root }}{{ feed }}">{% endif %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   {# Yazı tipleri sayfanın çizilmesini bekletmesin: önce sistem fontu, sonra bunlar #}

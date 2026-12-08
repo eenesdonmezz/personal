@@ -3,7 +3,7 @@ title: "Wheelchair Vlog"
 kind: "Content creator · Instagram and TikTok"
 description: "Videos about daily life, travel and accessibility as a wheelchair user."
 side: blue
-image: "static/img/projeler/vlog.svg"
+image: "static/img/projeler/vlog-thames.jpg"
 order: 2
 link: "https://www.tiktok.com/@enesdnmz8"
 link_text: "TikTok: @enesdnmz8"

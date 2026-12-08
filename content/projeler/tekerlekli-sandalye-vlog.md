@@ -3,7 +3,7 @@ title: "Tekerlekli Sandalye Vlog"
 kind: "İçerik üreticisi · Instagram ve TikTok"
 description: "Tekerlekli sandalye kullanıcısı olarak günlük hayatı, seyahati ve erişilebilirliği anlatan videolar."
 side: blue
-image: "static/img/projeler/vlog.svg"
+image: "static/img/projeler/vlog-thames.jpg"
 order: 2
 link: "https://www.tiktok.com/@enesdnmz8"
 link_text: "TikTok: @enesdnmz8"
