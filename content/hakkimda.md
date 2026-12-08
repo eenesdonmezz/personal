@@ -3,7 +3,7 @@ title: "Hakkımda"
 description: "Enes Dönmez: İZÜ Sosyal Hizmet öğrencisi, En2Studios kurucusu. Eğitim, deneyim ve CV."
 ---
 
-Ben Enes Dönmez. 28 Eylül 2007'de İstanbul Gaziosmanpaşa'da doğdum. İstanbul Sabahattin Zaim
+Ben Enes Dönmez. Aslen Yozgatlıyım; 2007'de İstanbul'da doğdum ve İstanbul'da yaşıyorum. İstanbul Sabahattin Zaim
 Üniversitesi Sosyal Hizmet bölümünde 2. sınıf öğrencisiyim ve oyun ve
 dijital ürün stüdyosu En2Studios'un kurucusuyum.
 
@@ -14,7 +14,7 @@ erişilebilirliğin bir ayrıcalık değil, herkesin hakkı olduğunu öğretti.
 Sosyal hizmet eğitimimin yanında teknoloji ve yazılımla ilgileniyorum.
 En2Studios'ta oyunlar, işletmeler için dijital ürünler ve web siteleri
 üzerinde çalışıyoruz. Yeni şeyler öğrenmeye ve farklı deneyimler edinmeye
-açığım; İngiltere'de aldığım dil eğitimi bu deneyimlerin en değerlilerinden
+açığım; bir aylığına İngiltere'de aldığım dil eğitimi bu deneyimlerin en değerlilerinden
 biri oldu.
 
 ## Eğitim
@@ -35,4 +35,4 @@ biri oldu.
 - Sosyal hizmet ve topluluk çalışmaları
 - Oyun tasarımı ve geliştirme
 - Teknoloji ve yazılım
-- Kitap okumak, seyahat etmek
+- İçerik üretmek, seyahat etmek

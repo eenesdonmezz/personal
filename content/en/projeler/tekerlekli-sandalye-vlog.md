@@ -16,22 +16,29 @@ raise awareness.
 
 ## In numbers
 
-- More than **1.2 million views** in total across TikTok and Instagram
-- Most viewed video: **633,000** views (TikTok and Instagram)
+- Nearly **3 million views** in total across TikTok and Instagram
+- Most viewed video: **727,000** views (TikTok and Instagram)
 - More than 600 followers on Instagram
 
 ## Featured videos
 
+- **If you were in my place for a day, what would you do?** My most
+  watched and most commented video. 727K views.
+  [TikTok](https://www.tiktok.com/@enesdnmz8/video/7628268996399205640) ·
+  [Instagram](https://www.instagram.com/enesdnmz_8/reel/DXE7yZLDYv_/)
 - **My first train journey in England as a wheelchair user:** I took the
-  train to see how accessible public transport is. 633K views.
+  train to see how accessible public transport is. 635K views.
   [TikTok](https://www.tiktok.com/@enesdnmz8/video/7678642932815383816) ·
   [Instagram](https://www.instagram.com/enesdnmz_8/reel/Dcifc2HtDmQ/)
-- **Taking the bus in England:** "Not just transport for me, but a road to
-  freedom." 179K views.
-  [TikTok](https://www.tiktok.com/@enesdnmz8/video/7679750716730215688) ·
-  [Instagram](https://www.instagram.com/enesdnmz_8/reel/DcqLEQ3tqUG/)
-- **Watch till the end:** awareness for a barrier-free Istanbul. 173K views.
-  [TikTok](https://www.tiktok.com/@enesdnmz8/video/7645294520191503634)
+- **An ordinary journey:** "Daily life is an ordinary journey for most
+  people. But missing accessibility makes even the simplest distances hard
+  for disabled people." 356K views.
+  [TikTok](https://www.tiktok.com/@enesdnmz8/video/7612674215132564743) ·
+  [Instagram](https://www.instagram.com/enesdnmz_8/reel/DVYu_LyDIsW/)
+
+Also: **Watch till the end**, awareness for a barrier-free Istanbul (244K
+views: [TikTok](https://www.tiktok.com/@enesdnmz8/video/7645294520191503634) · [Instagram](https://www.instagram.com/enesdnmz_8/reel/DY7CcY9tkc9/)) and **Taking the bus in England** (179K
+views: [TikTok](https://www.tiktok.com/@enesdnmz8/video/7679750716730215688) · [Instagram](https://www.instagram.com/enesdnmz_8/reel/DcqLEQ3tqUG/)).
 
 ## Topics
 

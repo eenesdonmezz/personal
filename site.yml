@@ -44,7 +44,8 @@ nav:
 links:
   - { text: "GitHub",  href: "https://github.com/eenesdonmezz" }
   - { text: "LinkedIn", href: "https://www.linkedin.com/in/enes-d%C3%B6nmez-78242a3a4/" }
-  - { text: "Instagram", href: "https://www.instagram.com/enesdnmz7/" }
+  - { text: "Instagram", href: "https://www.instagram.com/enesdnmz_8/" }
+  - { text: "TikTok", href: "https://www.tiktok.com/@enesdnmz8" }
   - { text: "En2Studios", href: "https://www.en2studios.com" }
   - { text: "E-posta", href: "mailto:ed.donmez3466@gmail.com" }
 
@@ -55,32 +56,34 @@ contact:
   - { name: "GitHub",     handle: "eenesdonmezz",            href: "https://github.com/eenesdonmezz" }
   - { name: "En2Studios", handle: "en2studios.com",          href: "https://www.en2studios.com" }
   - { name: "LinkedIn",   handle: "Enes Dönmez",             href: "https://www.linkedin.com/in/enes-d%C3%B6nmez-78242a3a4/" }
-  - { name: "Instagram",  handle: "@enesdnmz7",               href: "https://www.instagram.com/enesdnmz7/" }
+  - { name: "Instagram",  handle: "@enesdnmz_8",              href: "https://www.instagram.com/enesdnmz_8/" }
+  - { name: "TikTok",     handle: "@enesdnmz8",              href: "https://www.tiktok.com/@enesdnmz8" }
 
 email: "ed.donmez3466@gmail.com"
 
 # Ana sayfadaki "Öne çıkan videolar" bloğu. İzlenmeler TikTok + Instagram toplamı.
 videos_title: "Öne çıkan videolar"
-videos_intro: "Tekerlekli sandalye kullanıcısı olarak erişilebilirlik üzerine ürettiğim içerikler. TikTok ve Instagram'da toplam 1,2 milyondan fazla izlenme."
+videos_intro: "Tekerlekli sandalye kullanıcısı olarak erişilebilirlik üzerine ürettiğim içerikler. TikTok ve Instagram'da toplam 3 milyona yakın izlenme."
 videos_more: { text: "Projeyi incele", href: "projeler/tekerlekli-sandalye-vlog/" }
 videos:
-  - views: "633 bin"
+  - views: "727 bin"
+    label: "izlenme"
+    title: "Bir günlüğüne benim yerimde olsaydın ne yapardın?"
+    links:
+      - { platform: "TikTok", href: "https://www.tiktok.com/@enesdnmz8/video/7628268996399205640" }
+      - { platform: "Instagram", href: "https://www.instagram.com/enesdnmz_8/reel/DXE7yZLDYv_/" }
+  - views: "635 bin"
     label: "izlenme"
     title: "İngiltere'de tekerlekli sandalyeyle ilk tren deneyimi"
     links:
       - { platform: "TikTok", href: "https://www.tiktok.com/@enesdnmz8/video/7678642932815383816" }
       - { platform: "Instagram", href: "https://www.instagram.com/enesdnmz_8/reel/Dcifc2HtDmQ/" }
-  - views: "179 bin"
+  - views: "356 bin"
     label: "izlenme"
-    title: "İngiltere'de otobüse binmek: özgürlüğe giden bir yol"
+    title: "Sıradan bir yolculuk: erişilebilirlik eksikliği günlük hayatı nasıl zorlaştırıyor"
     links:
-      - { platform: "TikTok", href: "https://www.tiktok.com/@enesdnmz8/video/7679750716730215688" }
-      - { platform: "Instagram", href: "https://www.instagram.com/enesdnmz_8/reel/DcqLEQ3tqUG/" }
-  - views: "173 bin"
-    label: "izlenme"
-    title: "Sona dikkat: engelsiz bir İstanbul için"
-    links:
-      - { platform: "TikTok", href: "https://www.tiktok.com/@enesdnmz8/video/7645294520191503634" }
+      - { platform: "TikTok", href: "https://www.tiktok.com/@enesdnmz8/video/7612674215132564743" }
+      - { platform: "Instagram", href: "https://www.instagram.com/enesdnmz_8/reel/DVYu_LyDIsW/" }
 
 # Hakkımda sayfasındaki eğitim zaman çizelgesi (yeniden eskiye).
 # years boşsa yazılmaz; current: true olan satır "devam ediyor" diye işaretlenir.
@@ -92,25 +95,16 @@ education:
     current: true
     more: |
       Bu bölümü seçmemdeki en büyük etken kendimin de engelli olması. Mezun olunca engelli bireylerin bağımsız yaşamına katkı sağlayan bir sosyal hizmet uzmanı olmak istiyorum.
-  - title: "Seçmeli İngilizce Dersi"
-    place: "İstanbul Sabahattin Zaim Üniversitesi"
-    detail: "A1 seviyesi, başarıyla tamamlandı"
-    more: |
-      Üniversitede seçmeli İngilizce dersini A1 seviyesinde başarıyla tamamladım. Bu ders, dil öğrenmeye devam etmem için ilk adım oldu.
   - title: "İngilizce Dil Eğitimi"
-    place: "EC English, İngiltere"
-    detail: "Bir aydan uzun süren yoğun dil programı · A2 sertifikası"
+    place: "EC English, Brighton (İngiltere)"
+    detail: "Bir aylık yoğun dil programı · A2 sertifikası"
     more: |
-      Bir aydan biraz uzun süren yoğun bir dil programına katıldım ve A2 sertifikası aldım. Bu sürede tekerlekli sandalyeyle trene ve otobüse binip erişilebilir bir şehirde yaşamanın günlük hayatı ne kadar kolaylaştırdığını gördüm. Bu deneyimi anlattığım videolar 1 milyondan fazla izlendi.
+      Bir aylığına İngiltere'ye gidip Brighton'daki EC English okulunda yoğun bir dil programına katıldım ve A2 sertifikası aldım. Bu bir ay boyunca Londra ve Cambridge'i de gezdim, tekerlekli sandalyeyle trene ve otobüse bindim; erişilebilir bir şehrin günlük hayatı ne kadar kolaylaştırdığını gördüm. Bu yolculukta çektiğim ilk tren videom 635 bin kez izlendi.
     link: { text: "Blog yazısı: Tekerlekli sandalyeyle İngiltere", href: "blog/erisilebilir-sehir/" }
   - title: "Ortaokul ve Lise"
     place: "Biltek Koleji"
     more: |
       Ortaokul ve lise eğitimimi burada tamamladım.
-  - title: "İlkokul"
-    place: "Devran Koleji"
-    more: |
-      İlkokulu burada okudum.
 
 # Hakkımda sayfasındaki deneyim listesi (eğitimle aynı görünüm, tıklanınca açılır).
 experience:
@@ -123,10 +117,10 @@ experience:
     link: { text: "Proje sayfası", href: "projeler/en2studios/" }
   - title: "Tekerlekli Sandalye Vlog"
     place: "İçerik üreticisi · TikTok ve Instagram"
-    detail: "Toplam 1,2 milyondan fazla izlenme"
+    detail: "Toplam 3 milyona yakın izlenme"
     current: true
     more: |
-      TikTok ve Instagram'da tekerlekli sandalye kullanıcısı olarak günlük hayatı, seyahati ve erişilebilirliği anlatıyorum. En çok izlenen videom İngiltere'deki ilk tren deneyimim (633 bin). İstanbul'da da erişilebilirlik ve farkındalık üzerine videolar çekiyorum.
+      TikTok ve Instagram'da tekerlekli sandalye kullanıcısı olarak günlük hayatı, seyahati ve erişilebilirliği anlatıyorum. En çok izlenen videom "Bir günlüğüne benim yerimde olsaydın ne yapardın?" (727 bin); İngiltere'deki ilk tren deneyimim de 635 bin kez izlendi. İstanbul'da da erişilebilirlik ve farkındalık üzerine videolar çekiyorum.
     link: { text: "Proje sayfası", href: "projeler/tekerlekli-sandalye-vlog/" }
 
 # İngilizce sayfalarda (/en/) yukarıdakilerin yerine geçen alanlar.
@@ -152,30 +146,32 @@ en:
   links:
     - { text: "GitHub",  href: "https://github.com/eenesdonmezz" }
     - { text: "LinkedIn", href: "https://www.linkedin.com/in/enes-d%C3%B6nmez-78242a3a4/" }
-    - { text: "Instagram", href: "https://www.instagram.com/enesdnmz7/" }
+    - { text: "Instagram", href: "https://www.instagram.com/enesdnmz_8/" }
+    - { text: "TikTok", href: "https://www.tiktok.com/@enesdnmz8" }
     - { text: "En2Studios", href: "https://www.en2studios.com" }
     - { text: "Email", href: "mailto:ed.donmez3466@gmail.com" }
   videos_title: "Featured videos"
-  videos_intro: "Content I create about accessibility as a wheelchair user. More than 1.2 million views across TikTok and Instagram."
+  videos_intro: "Content I create about accessibility as a wheelchair user. Nearly 3 million views across TikTok and Instagram."
   videos_more: { text: "See the project", href: "en/projects/tekerlekli-sandalye-vlog/" }
   videos:
-    - views: "633K"
+    - views: "727K"
+      label: "views"
+      title: "If you were in my place for a day, what would you do?"
+      links:
+        - { platform: "TikTok", href: "https://www.tiktok.com/@enesdnmz8/video/7628268996399205640" }
+        - { platform: "Instagram", href: "https://www.instagram.com/enesdnmz_8/reel/DXE7yZLDYv_/" }
+    - views: "635K"
       label: "views"
       title: "My first train journey in England as a wheelchair user"
       links:
         - { platform: "TikTok", href: "https://www.tiktok.com/@enesdnmz8/video/7678642932815383816" }
         - { platform: "Instagram", href: "https://www.instagram.com/enesdnmz_8/reel/Dcifc2HtDmQ/" }
-    - views: "179K"
+    - views: "356K"
       label: "views"
-      title: "Taking the bus in England: a road to freedom"
+      title: "An ordinary journey: how missing accessibility makes daily life harder"
       links:
-        - { platform: "TikTok", href: "https://www.tiktok.com/@enesdnmz8/video/7679750716730215688" }
-        - { platform: "Instagram", href: "https://www.instagram.com/enesdnmz_8/reel/DcqLEQ3tqUG/" }
-    - views: "173K"
-      label: "views"
-      title: "Watch till the end: towards a barrier-free Istanbul"
-      links:
-        - { platform: "TikTok", href: "https://www.tiktok.com/@enesdnmz8/video/7645294520191503634" }
+        - { platform: "TikTok", href: "https://www.tiktok.com/@enesdnmz8/video/7612674215132564743" }
+        - { platform: "Instagram", href: "https://www.instagram.com/enesdnmz_8/reel/DVYu_LyDIsW/" }
   education:
     - title: "Social Work, BA"
       place: "Istanbul Sabahattin Zaim University"
@@ -184,25 +180,16 @@ en:
       current: true
       more: |
         The biggest reason I chose this field is that I am disabled myself. After graduating I want to become a social worker who helps disabled people live independently.
-    - title: "Elective English Course"
-      place: "Istanbul Sabahattin Zaim University"
-      detail: "A1 level, successfully completed"
-      more: |
-        I successfully completed the elective English course at university at A1 level. It was my first step towards continuing to learn the language.
     - title: "English Language Course"
-      place: "EC English, England"
-      detail: "Intensive language programme of just over a month · A2 certificate"
+      place: "EC English, Brighton (England)"
+      detail: "One-month intensive language programme · A2 certificate"
       more: |
-        I took part in an intensive language programme of just over a month and earned an A2 certificate. During that time I rode trains and buses in my wheelchair and saw how much easier daily life is in an accessible city. The videos I made about it have been watched more than a million times.
+        I went to England for a month, took part in an intensive language programme at EC English in Brighton and earned an A2 certificate. During that month I also visited London and Cambridge, rode trains and buses in my wheelchair and saw how much easier daily life is in an accessible city. The video of my first train journey there has been watched 635K times.
       link: { text: "Blog post: England by wheelchair", href: "en/blog/erisilebilir-sehir/" }
     - title: "Middle School and High School"
       place: "Biltek College"
       more: |
         I completed middle school and high school here.
-    - title: "Primary School"
-      place: "Devran College"
-      more: |
-        I went to primary school here.
   experience:
     - title: "En2Studios"
       place: "Founder"
@@ -213,14 +200,15 @@ en:
       link: { text: "Project page", href: "en/projects/en2studios/" }
     - title: "Wheelchair Vlog"
       place: "Content creator · TikTok and Instagram"
-      detail: "More than 1.2 million views in total"
+      detail: "Nearly 3 million views in total"
       current: true
       more: |
-        On TikTok and Instagram I share daily life, travel and accessibility as a wheelchair user. My most watched video is my first train journey in England (633K views). I also make videos about accessibility and awareness in Istanbul.
+        On TikTok and Instagram I share daily life, travel and accessibility as a wheelchair user. My most watched video is "If you were in my place for a day, what would you do?" (727K views), and my first train journey in England has 635K views. I also make videos about accessibility and awareness in Istanbul.
       link: { text: "Project page", href: "en/projects/tekerlekli-sandalye-vlog/" }
   contact:
     - { name: "Email",      handle: "ed.donmez3466@gmail.com", href: "mailto:ed.donmez3466@gmail.com" }
     - { name: "GitHub",     handle: "eenesdonmezz",            href: "https://github.com/eenesdonmezz" }
     - { name: "En2Studios", handle: "en2studios.com",          href: "https://www.en2studios.com" }
     - { name: "LinkedIn",   handle: "Enes Dönmez",             href: "https://www.linkedin.com/in/enes-d%C3%B6nmez-78242a3a4/" }
-    - { name: "Instagram",  handle: "@enesdnmz7",               href: "https://www.instagram.com/enesdnmz7/" }
+    - { name: "Instagram",  handle: "@enesdnmz_8",              href: "https://www.instagram.com/enesdnmz_8/" }
+    - { name: "TikTok",     handle: "@enesdnmz8",              href: "https://www.tiktok.com/@enesdnmz8" }

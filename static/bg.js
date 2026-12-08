@@ -103,15 +103,22 @@
     raf = requestAnimationFrame(step);
   }
 
+  // Okuma sayfalarında noktalar metin sütununun arkasında gizlenir (style.css);
+  // ekran o sütundan dar ise hiç görünmezler, boşuna çizilmesinler.
+  function hiddenByMask() {
+    return !document.body.classList.contains("home") && W < 56 * 16 + 120;
+  }
+
   function start() {
     cancelAnimationFrame(raf);
     readColors();
+    if (hiddenByMask()) { running = false; ctx.clearRect(0, 0, W, H); return; }
     running = !still.matches && !root.classList.contains("a11y-still") && !document.hidden;
     if (running) raf = requestAnimationFrame(step);
     else draw(0);
   }
 
-  window.addEventListener("resize", function () { resize(); if (!running) draw(0); });
+  window.addEventListener("resize", function () { resize(); start(); });
   window.addEventListener("pointermove", function (e) { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
   window.addEventListener("pointerleave", function () { pointer.x = pointer.y = -9999; });
   document.addEventListener("visibilitychange", start);

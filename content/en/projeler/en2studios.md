@@ -3,7 +3,7 @@ title: "En2Studios"
 kind: "Founder · Game and digital product studio"
 description: "A studio building games, digital products for businesses and websites. Its first game is in development."
 side: yellow
-image: "static/img/projeler/en2studios.svg"
+image: "static/img/projeler/en2studios.webp"
 order: 1
 link: "https://www.en2studios.com"
 link_text: "en2studios.com"

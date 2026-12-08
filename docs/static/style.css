@@ -2,6 +2,17 @@
    Fikir: "ö"nün iki noktası iki dünyayı temsil eder.
    Mavi = sosyal hizmet (okul), sarı = En2Studios (stüdyo). */
 
+/* Yazı tipleri sitenin içinden yüklenir (Google'a istek gitmez).
+   Atkinson Hyperlegible ve Bricolage Grotesque: SIL Open Font License. */
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/atkinson-hyperlegible-latin-ext-400-italic.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/atkinson-hyperlegible-latin-400-italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/atkinson-hyperlegible-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/atkinson-hyperlegible-latin-ext-700-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 500 800; font-display: swap; src: url("fonts/bricolage-grotesque-latin-ext-500-800-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 500 800; font-display: swap; src: url("fonts/bricolage-grotesque-latin-500-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 :root {
   /* Site her zaman koyu mavi temada (açık tema yok). */
   --bg: #111a2c;
@@ -644,3 +655,25 @@ html.a11y-focus :focus-visible, html.a11y-focus :focus {
   h1, h2, h3 { break-after: avoid; }
 }
 .footer-a11y a { color: inherit; font-weight: 700; white-space: nowrap; }
+
+/* ---------- Telefon menüsü: üstte isim + düğmeler, altta bağlantılar tek satır ---------- */
+@media (max-width: 760px) {
+  .nav { flex-wrap: wrap; align-items: center; gap: .75rem; }
+  .nav-right { display: contents; }
+  .brand { order: 1; margin-right: auto; }
+  .a11y { order: 2; position: static; }
+  .lang-switch { order: 3; }
+  .nav nav, .nav-right nav {
+    order: 4; flex: 1 1 100%;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem;
+    padding-top: .6rem; border-top: 1px solid var(--line);
+  }
+  .a11y-panel { left: var(--gutter); right: var(--gutter); width: auto; top: calc(100% - .25rem); }
+}
+@media (max-width: 380px) { .nav nav a { font-size: .9rem; } }
+
+/* ---------- Okuma sayfalarında arka plan noktaları metnin arkasında silikleşir ---------- */
+body:not(.home) .bg-field {
+  -webkit-mask-image: linear-gradient(to right, #000, transparent calc(50% - 28rem), transparent calc(50% + 28rem), #000);
+          mask-image: linear-gradient(to right, #000, transparent calc(50% - 28rem), transparent calc(50% + 28rem), #000);
+}

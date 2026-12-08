@@ -3,7 +3,7 @@ title: "About"
 description: "Enes Dönmez: Social Work student at İZÜ and founder of En2Studios. Education, experience and CV."
 ---
 
-I'm Enes Dönmez, born on 28 September 2007 in Gaziosmanpaşa, Istanbul. I'm a second-year Social Work
+I'm Enes Dönmez. My family is from Yozgat; I was born in Istanbul in 2007 and I live in Istanbul. I'm a second-year Social Work
 student at Istanbul Sabahattin Zaim University and the founder of
 En2Studios, a game and digital product studio.
 
@@ -14,7 +14,7 @@ privilege but everyone's right.
 Alongside my social work studies, I'm interested in technology and
 software. At En2Studios we work on games, digital products for businesses
 and websites. I'm always open to learning new things and gaining new
-experiences; the language course I took in England is one of the most
+experiences; the one-month language course I took in England is one of the most
 valuable of them.
 
 ## Education
@@ -35,4 +35,4 @@ valuable of them.
 - Social work and community work
 - Game design and development
 - Technology and software
-- Reading and travelling
+- Creating content and travelling

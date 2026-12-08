@@ -3,7 +3,7 @@ title: "En2Studios"
 kind: "Kurucu · Oyun ve dijital ürün stüdyosu"
 description: "Oyunlar, işletmeler için dijital ürünler ve web siteleri geliştiren stüdyo. İlk oyun geliştirme aşamasında."
 side: yellow
-image: "static/img/projeler/en2studios.svg"
+image: "static/img/projeler/en2studios.webp"
 order: 1
 link: "https://www.en2studios.com"
 link_text: "en2studios.com"
