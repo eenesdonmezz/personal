@@ -391,6 +391,9 @@ a.lane-title:hover { text-decoration: underline; text-decoration-color: var(--ye
   background: var(--ink); color: var(--bg); font-weight: 700; text-decoration: none; font-size: 1rem;
 }
 .button:hover { background: var(--blue); color: #fff; }
+.cv-buttons { display: flex; flex-wrap: wrap; gap: .6rem; }
+.button-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+.button-ghost:hover { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--blue); }
 .button.disabled { background: var(--line); color: var(--muted); cursor: not-allowed; }
 
 /* ---------- İletişim ---------- */

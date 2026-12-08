@@ -27,8 +27,9 @@ valuable of them.
 
 ## Skills
 
+- **Turkish:** native
 - **English:** B1 level (EC English A2 certificate)
-- **Tools:** Microsoft Office, Canva, Unity, Roblox Studio
+- **Tools:** CapCut (video editing), Canva, Microsoft Office, Unity, Roblox Studio
 
 ## Interests
 

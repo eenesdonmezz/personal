@@ -20,7 +20,8 @@ og_image_alt: "Enes Dönmez, Londra'da Westminster Köprüsü ve Big Ben önünd
 # Hakkımda sayfasında indirme düğmesi kendiliğinden çıkar.
 cv:
   file: "static/cv/enes-donmez-cv.pdf"
-  updated: "Kasım 2026"  # örn. "Kasım 2026"; boşsa gösterilmez
+  file_en: "static/cv/enes-donmez-cv-en.pdf"   # İngilizce CV
+  updated: "Aralık 2026"  # örn. "Kasım 2026"; boşsa gösterilmez
 
 # Ana sayfadaki iki alan. Renkler "ö"nün noktalarıyla eşleşir.
 lanes:
@@ -103,29 +104,38 @@ education:
     link: { text: "Blog yazısı: Tekerlekli sandalyeyle İngiltere", href: "blog/erisilebilir-sehir/" }
   - title: "Ortaokul ve Lise"
     place: "Biltek Koleji"
+    years: "Mezuniyet: 2024"
     more: |
-      Ortaokul ve lise eğitimimi burada tamamladım.
+      Ortaokul ve lise eğitimimi burada tamamladım, 2024'te mezun oldum.
 
 # Hakkımda sayfasındaki deneyim listesi (eğitimle aynı görünüm, tıklanınca açılır).
 experience:
-  - title: "En2Studios"
-    place: "Kurucu"
-    detail: "Oyun ve dijital ürün stüdyosu"
-    current: true
-    more: |
-      Arkadaşlarımla kurduğum oyun ve dijital ürün stüdyosu.
-    link: { text: "Proje sayfası", href: "projeler/en2studios/" }
   - title: "Tekerlekli Sandalye Vlog"
     place: "İçerik üreticisi · TikTok ve Instagram"
+    years: "2026 – devam ediyor"
     detail: "Toplam 3 milyona yakın izlenme"
     current: true
     more: |
       TikTok ve Instagram'da tekerlekli sandalye kullanıcısı olarak günlük hayatı, seyahati ve erişilebilirliği anlatıyorum. En çok izlenen videom "Bir günlüğüne benim yerimde olsaydın ne yapardın?" (727 bin); İngiltere'deki ilk tren deneyimim de 635 bin kez izlendi. İstanbul'da da erişilebilirlik ve farkındalık üzerine videolar çekiyorum.
     link: { text: "Proje sayfası", href: "projeler/tekerlekli-sandalye-vlog/" }
+  - title: "En2Studios"
+    place: "Kurucu"
+    years: "2026 – devam ediyor"
+    detail: "Oyun ve dijital ürün stüdyosu"
+    current: true
+    more: |
+      Arkadaşlarımla kurduğum oyun ve dijital ürün stüdyosu.
+    link: { text: "Proje sayfası", href: "projeler/en2studios/" }
+  - title: "Özel Eğitim Kulübü"
+    place: "Yönetici · İstanbul Sabahattin Zaim Üniversitesi"
+    current: true
+    more: |
+      Üniversitemdeki Özel Eğitim Kulübü'nün yönetiminde yer alıyorum.
 
 # İngilizce sayfalarda (/en/) yukarıdakilerin yerine geçen alanlar.
 # Burada olmayan her şey Türkçe ayarlardan aynen alınır.
 en:
+  cv: { file: "static/cv/enes-donmez-cv.pdf", file_en: "static/cv/enes-donmez-cv-en.pdf", updated: "December 2026" }
   description: "Enes Dönmez: Social Work student at İZÜ and founder of En2Studios."
   og_image_alt: "Enes Dönmez in London, in front of Westminster Bridge and Big Ben"
   lanes:
@@ -188,23 +198,31 @@ en:
       link: { text: "Blog post: England by wheelchair", href: "en/blog/erisilebilir-sehir/" }
     - title: "Middle School and High School"
       place: "Biltek College"
+      years: "Graduated 2024"
       more: |
-        I completed middle school and high school here.
+        I completed middle school and high school here and graduated in 2024.
   experience:
-    - title: "En2Studios"
-      place: "Founder"
-      detail: "Game and digital product studio"
-      current: true
-      more: |
-        A game and digital product studio I founded with friends.
-      link: { text: "Project page", href: "en/projects/en2studios/" }
     - title: "Wheelchair Vlog"
       place: "Content creator · TikTok and Instagram"
+      years: "2026 – present"
       detail: "Nearly 3 million views in total"
       current: true
       more: |
         On TikTok and Instagram I share daily life, travel and accessibility as a wheelchair user. My most watched video is "If you were in my place for a day, what would you do?" (727K views), and my first train journey in England has 635K views. I also make videos about accessibility and awareness in Istanbul.
       link: { text: "Project page", href: "en/projects/tekerlekli-sandalye-vlog/" }
+    - title: "En2Studios"
+      place: "Founder"
+      years: "2026 – present"
+      detail: "Game and digital product studio"
+      current: true
+      more: |
+        A game and digital product studio I founded with friends.
+      link: { text: "Project page", href: "en/projects/en2studios/" }
+    - title: "Special Education Club"
+      place: "Executive member · Istanbul Sabahattin Zaim University"
+      current: true
+      more: |
+        I am part of the management of the Special Education Club at my university.
   contact:
     - { name: "Email",      handle: "ed.donmez3466@gmail.com", href: "mailto:ed.donmez3466@gmail.com" }
     - { name: "GitHub",     handle: "eenesdonmezz",            href: "https://github.com/eenesdonmezz" }

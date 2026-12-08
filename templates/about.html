@@ -13,12 +13,17 @@
   </div>
 
   {% if site.cv_file %}
+  {%- set cv_tr = {"href": site.cv_file, "text": tx.cv_tr, "lang": "tr"} %}
+  {%- set cv_en = {"href": site.cv_file_en, "text": tx.cv_en, "lang": "en"} %}
+  {%- set cvs = ([cv_en, cv_tr] if lang == "en" else [cv_tr, cv_en]) | selectattr("href") | list %}
   <div class="cv-box">
     <div>
       <p class="cv-title">{{ tx.cv_title }}</p>
-      <p class="muted">{{ tx.cv_sub }}{% if site.cv and site.cv.updated %}, {{ tx.cv_updated }} {{ site.cv.updated }}{% endif %}.</p>
+      <p class="muted">{{ tx.cv_sub2 if cvs | length > 1 else tx.cv_sub }}{% if site.cv and site.cv.updated %}, {{ tx.cv_updated }} {{ site.cv.updated }}{% endif %}.</p>
     </div>
-    <a class="button" href="{{ root }}{{ site.cv_file }}" download>{{ tx.cv_btn }} <span aria-hidden="true">↓</span></a>
+    <div class="cv-buttons">
+      {% for c in cvs %}<a class="button{% if not loop.first %} button-ghost{% endif %}" href="{{ root }}{{ c.href }}" hreflang="{{ c.lang }}" download>{{ c.text }} <span aria-hidden="true">↓</span></a>{% endfor %}
+    </div>
   </div>
   {% endif %}
 

@@ -27,8 +27,9 @@ biri oldu.
 
 ## Beceriler
 
+- **Türkçe:** ana dil
 - **İngilizce:** B1 seviyesi (EC English A2 sertifikası)
-- **Kullandığım araçlar:** Microsoft Office, Canva, Unity, Roblox Studio
+- **Kullandığım araçlar:** CapCut (video kurgu), Canva, Microsoft Office, Unity, Roblox Studio
 
 ## İlgi alanları
 

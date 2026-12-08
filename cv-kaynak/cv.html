@@ -14,10 +14,10 @@
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
   .page { width: 210mm; height: 297mm; display: grid; grid-template-columns: 66mm 1fr; }
-  aside { background: #15203a; color: #e8edf1; padding: 16mm 9mm 12mm; }
+  aside { background: #15203a; color: #e8edf1; padding: 14mm 9mm 10mm; }
   main { padding: 16mm 14mm 12mm 12mm; }
   .photo { width: 40mm; height: 50mm; object-fit: cover; border-radius: 3mm; display: block;
-           border-left: 2.2mm solid #2f4bdb; border-bottom: 2.2mm solid #f2b705; margin-bottom: 8mm; }
+           border-left: 2.2mm solid #2f4bdb; border-bottom: 2.2mm solid #f2b705; margin-bottom: 6.5mm; }
   h1 { font-family: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif; font-size: 27pt; line-height: 1; margin: 0 0 2mm; letter-spacing: -.02em; font-weight: 800; }
   .title { font-size: 12pt; color: #56627a; margin: 0 0 6mm; }
   .dots { display: inline-flex; gap: 1.2mm; margin-left: 1.5mm; vertical-align: top; }
@@ -25,10 +25,10 @@
   h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: .12em; margin: 7mm 0 2.5mm;
        padding-bottom: 1.2mm; border-bottom: .6mm solid #2f4bdb; }
   aside h2 { color: #f2b705; border-color: #f2b705; margin-top: 0; }
-  aside section + section h2 { margin-top: 7mm; }
+  aside section + section h2 { margin-top: 6mm; }
   aside p, aside ul { margin: 0; font-size: 9.5pt; }
   aside ul { list-style: none; padding: 0; }
-  aside li { margin-bottom: 2.2mm; overflow-wrap: anywhere; }
+  aside li { margin-bottom: 1.8mm; overflow-wrap: anywhere; }
   aside .label { display: block; font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; opacity: .65; }
   aside a { color: #e8edf1; text-decoration: none; }
   main p { margin: 0 0 2.5mm; }
@@ -41,6 +41,9 @@
   .level { display: flex; gap: 1mm; margin-top: 1mm; }
   .level i { width: 6mm; height: 1.6mm; border-radius: 1mm; background: #e8edf1; opacity: .25; }
   .level i.on { opacity: 1; background: #f2b705; }
+  .item ul { margin: 1mm 0 0; padding-left: 4.5mm; }
+  .item li { margin-bottom: .8mm; }
+  .item li::marker { color: #2f4bdb; }
 </style>
 </head>
 <body>
@@ -50,6 +53,7 @@
     <section>
       <h2>İletişim</h2>
       <ul>
+        <li><span class="label">Konum</span>İstanbul</li>
         <li><span class="label">Doğum Yılı</span>2007</li>
         <li><span class="label">E-posta</span>ed.donmez3466@gmail.com</li>
         <li><span class="label">Web</span>eenesdonmezz.github.io<wbr>/personal</li>
@@ -60,6 +64,8 @@
     <section>
       <h2>Diller</h2>
       <ul>
+        <li>Türkçe · Ana dil
+          <span class="level"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></li>
         <li>İngilizce (B1) · A2 sertifikalı
           <span class="level"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></li>
       </ul>
@@ -67,8 +73,9 @@
     <section>
       <h2>Araçlar</h2>
       <ul>
-        <li>Microsoft Office</li>
+        <li>CapCut (video kurgu)</li>
         <li>Canva</li>
+        <li>Microsoft Office</li>
         <li>Unity</li>
         <li>Roblox Studio</li>
       </ul>
@@ -92,7 +99,29 @@
     <p>Engelli bir sosyal hizmet öğrencisiyim. İstanbul Sabahattin Zaim Üniversitesi'nde
       Sosyal Hizmet 2. sınıfta okuyorum ve oyun ve dijital ürün stüdyosu En2Studios'un
       kurucusuyum. Instagram ve TikTok'ta erişilebilirlik ve engellilik farkındalığı üzerine
-      içerik üretiyorum. Videolarım toplam 3 milyona yakın kez izlendi.</p>
+      içerik üretiyorum. Mezun olduğumda engelli bireylerin bağımsız yaşamına katkı sağlayan
+      bir sosyal hizmet uzmanı olmak istiyorum.</p>
+
+    <h2>Deneyim</h2>
+    <div class="item">
+      <div class="item-head"><span class="item-title">İçerik Üreticisi</span><span class="item-date">2026 – devam ediyor</span></div>
+      <div class="item-sub">TikTok @enesdnmz8 · Instagram @enesdnmz_8</div>
+      <ul>
+        <li>Tekerlekli sandalye kullanıcısı olarak erişilebilirlik ve engellilik farkındalığı üzerine videolar</li>
+        <li>Toplam 3 milyona yakın izlenme; en çok izlenen video 727 bin izlenme</li>
+        <li>İngiltere'de tekerlekli sandalyeyle ilk tren deneyimi videosu 635 bin izlenme</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-head"><span class="item-title">Kurucu</span><span class="item-date">2026 – devam ediyor</span></div>
+      <div class="item-sub">En2Studios · en2studios.com</div>
+      <p>Arkadaşlarımla kurduğumuz stüdyoda oyunlar, işletmeler için dijital ürünler ve
+        web siteleri geliştiriyoruz. İlk oyunumuz şu an geliştirme aşamasında.</p>
+    </div>
+    <div class="item">
+      <div class="item-head"><span class="item-title">Yönetici</span><span class="item-date">Devam ediyor</span></div>
+      <div class="item-sub">Özel Eğitim Kulübü · İstanbul Sabahattin Zaim Üniversitesi</div>
+    </div>
 
     <h2>Eğitim</h2>
     <div class="item">
@@ -104,24 +133,8 @@
       <div class="item-sub">EC English, Brighton (İngiltere) · bir aylık dil kursu · A2 sertifikası</div>
     </div>
     <div class="item">
-      <div class="item-head"><span class="item-title">Ortaokul ve Lise</span></div>
+      <div class="item-head"><span class="item-title">Ortaokul ve Lise</span><span class="item-date">Mezuniyet: 2024</span></div>
       <div class="item-sub">Biltek Koleji</div>
-    </div>
-
-    <h2>Deneyim</h2>
-    <div class="item">
-      <div class="item-head"><span class="item-title">Kurucu</span></div>
-      <div class="item-sub">En2Studios · en2studios.com</div>
-      <p>Arkadaşlarımla kurduğumuz stüdyoda oyunlar, işletmeler için dijital ürünler ve
-        web siteleri geliştiriyoruz. İlk oyunumuz şu an geliştirme aşamasında.</p>
-    </div>
-
-    <h2>Projeler</h2>
-    <div class="item">
-      <div class="item-head"><span class="item-title">Tekerlekli Sandalye Vlog</span></div>
-      <div class="item-sub">İçerik üreticisi · TikTok @enesdnmz8 · Instagram @enesdnmz_8</div>
-      <p>Tekerlekli sandalye kullanıcısı olarak günlük hayatı, seyahati ve erişilebilirliği
-        anlatan videolar. TikTok ve Instagram'da toplam 3 milyona yakın izlenme.</p>
     </div>
   </main>
 </div>

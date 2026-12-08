@@ -244,6 +244,7 @@ LANGS = {
             "older": "Önceki yazı", "newer": "Sonraki yazı", "more_posts": "Diğer yazılar",
             "cv_title": "Özgeçmiş (CV)", "cv_sub": "PDF olarak indir",
             "cv_updated": "son güncelleme", "cv_btn": "CV'yi indir",
+            "cv_tr": "Türkçe CV", "cv_en": "English CV", "cv_sub2": "Türkçe ya da İngilizce PDF olarak indir",
             "coming": "Eklenecek", "tag_title": "Etiket",
             "blog_intro": "Üniversite, teknoloji, hobiler ve seyahat üzerine yazılar.",
             "projects_intro": "Kurduğum ve üzerinde çalıştığım işler.",
@@ -270,6 +271,7 @@ LANGS = {
             "older": "Previous post", "newer": "Next post", "more_posts": "More posts",
             "cv_title": "Résumé (CV)", "cv_sub": "Download as PDF",
             "cv_updated": "last updated", "cv_btn": "Download CV",
+            "cv_tr": "Turkish CV", "cv_en": "English CV", "cv_sub2": "Download as a PDF in English or Turkish",
             "coming": "Coming soon", "tag_title": "Tag",
             "blog_intro": "Posts about university, technology, hobbies and travel.",
             "projects_intro": "Things I have founded and worked on.",
@@ -316,6 +318,8 @@ def build() -> None:
     # CV: site.yml'deki dosya static/ altında varsa Hakkımda'da indirme düğmesi çıkar
     cv_file = (raw_config.get("cv") or {}).get("file", "")
     raw_config["cv_file"] = cv_file if cv_file and (ROOT / cv_file).exists() else ""
+    cv_en = (raw_config.get("cv") or {}).get("file_en", "")
+    raw_config["cv_file_en"] = cv_en if cv_en and (ROOT / cv_en).exists() else ""
 
     sitemap: list[tuple[str, date | None]] = []
     summary = []
