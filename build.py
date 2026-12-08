@@ -171,7 +171,7 @@ A11Y_TR = {
     "no_voice": "Bu tarayıcı sesli okumayı desteklemiyor", "read_stop": "Okumayı durdur", "saved": "Ayar kaydedildi", "cleared": "Bütün ayarlar sıfırlandı",
     "groups": [
         {"title": "Görünüm", "items": [
-            {"key": "size", "label": "Yazı boyutu", "choices": [["", "Normal"], ["1", "Büyük"], ["2", "Daha büyük"], ["3", "En büyük"]]},
+            {"key": "size", "label": "Yazı boyutu", "choices": [["", "%100"], ["1", "%115"], ["2", "%130"], ["3", "%150"]]},
             {"key": "theme", "label": "Tema", "choices": [["", "Koyu"], ["light", "Açık"], ["contrast", "Yüksek kontrast"]]},
             {"key": "color", "label": "Renkler", "choices": [["", "Normal"], ["gray", "Gri tonlama"], ["low", "Az doygun"], ["high", "Canlı"]]},
             {"key": "noimg", "label": "Görselleri gizle"},
@@ -199,7 +199,7 @@ A11Y_EN = {
     "no_voice": "This browser does not support reading aloud", "read_stop": "Stop reading", "saved": "Setting saved", "cleared": "All settings reset",
     "groups": [
         {"title": "Appearance", "items": [
-            {"key": "size", "label": "Text size", "choices": [["", "Normal"], ["1", "Large"], ["2", "Larger"], ["3", "Largest"]]},
+            {"key": "size", "label": "Text size", "choices": [["", "100%"], ["1", "115%"], ["2", "130%"], ["3", "150%"]]},
             {"key": "theme", "label": "Theme", "choices": [["", "Dark"], ["light", "Light"], ["contrast", "High contrast"]]},
             {"key": "color", "label": "Colours", "choices": [["", "Normal"], ["gray", "Greyscale"], ["low", "Muted"], ["high", "Vivid"]]},
             {"key": "noimg", "label": "Hide images"},
