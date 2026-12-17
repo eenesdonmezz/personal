@@ -783,3 +783,11 @@ body:not(.home) .bg-field {
   -webkit-mask-image: linear-gradient(to right, #000, transparent calc(50% - 28rem), transparent calc(50% + 28rem), #000);
           mask-image: linear-gradient(to right, #000, transparent calc(50% - 28rem), transparent calc(50% + 28rem), #000);
 }
+
+/* ---------- Dokunma alanları: metin bağlantıları en az 44px yükseklikte (WCAG 2.5.8 / Apple HIG) ---------- */
+.nav nav a, .textlinks a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.textlinks { row-gap: 0; }
+.footer-a11y a { display: inline-block; padding: .55rem 0; margin: -.55rem 0; }
+@media (max-width: 760px) {
+  .nav nav, .nav-right nav { row-gap: 0; padding-top: .1rem; }
+}
